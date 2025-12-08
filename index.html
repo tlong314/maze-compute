@@ -1,0 +1,689 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0" />
+<title>Maze Compute</title>
+<link rel="stylesheet" href="../../scripts/cmgame/css/cmgame.css" />
+<style>
+#textArea
+{
+	position: absolute;
+	width: 240px;
+	height: 120px;
+	bottom: 10px;
+	left: 20px;
+}
+
+#buttonHolder
+{
+	position: absolute;
+	left: 5px;
+	bottom: 0;
+	width: 300px;
+	height: 80px;
+}
+
+#cmWrapper button
+{
+	position: absolute;
+	height: 30px;
+	
+	bottom: 15px;
+}
+
+#leftBtn
+{
+	left: 0px;
+	width: 55px;
+	min-width: 55px;
+}
+
+#rightBtn
+{
+	left: 65px;
+	width: 60px;
+}
+
+#advanceBtn
+{
+	left: 140px;
+	width: 55px;
+}
+
+#cmWrapper input[type="number"]
+{
+	position: absolute;
+	bottom: 15px;
+	left: 210px;
+	height: 32px;
+	width: 30px;
+	
+	font-size: 24px;
+	line-height: 24px;
+	border: 1px solid gray;
+}
+
+#runMazeBtn
+{
+	left: 255px;
+	width: 25px;
+	padding: 0;
+	min-width: 25px;
+	max-width: 25px;
+}
+
+#deleteBtn
+{
+	left: 285px;
+	width: 25px;
+	padding: 0;
+	min-width: 25px;
+	max-width: 25px;
+}
+</style>
+</head>
+<body>
+<div id="cmWrapper">
+	<canvas id="cmCanvas" width="100" height="100" class="cm-small-shadow-black"></canvas>
+
+<div id="buttonHolder">
+	Add move:<br/>
+	<button id="leftBtn">
+	Left
+	</button>
+	<button id="rightBtn">
+	Right
+	</button>
+	<button id="advanceBtn">
+	Wait:
+	</button>
+	<input type="number" min="0" step="1" value="1" id="stepInput" />
+	
+	<button id="runMazeBtn" class="cm-green cm-text-white">
+		>
+	</button>
+	<button id="deleteBtn" class="cm-red cm-text-white">
+		X
+	</button>
+</div>
+</div>
+<script src="../../scripts/cmgame/js/cmgame.js"></script>
+<script>
+
+/**
+ * Maze Compute
+ *
+ * Teaching basic programming concepts
+ * by advancing a small vehicle through a maze.
+ *
+ * @copyright 2025 Tim S. Long
+ */
+
+"use strict";
+
+window.$id = document.getElementById.bind(document);
+
+let stepCounter = 0, // steps in current action
+	totalStepCounter = 0, // total steps through maze, for checking optimal route
+	direction = 0, // 0 - North, 1 - E, 2 - S, 3 - W
+	currentAction = "",
+	navigationFrameCount = 0, // frames from start of moving through maze
+	missionStatus = "In Progress", // Failed, Success, In Progress
+	navRunning = false; // combine with mission status?
+
+let moveIndex = 0;
+let storedMoves = ["start"];
+
+let playerStart = new CMPoint();
+
+CMGame.onpageload = function() {
+	$id("leftBtn").addEventListener("click", function(e) {
+		e.preventDefault();
+		storedMoves.push("left");
+	}, false);
+	
+	$id("rightBtn").addEventListener("click", function(e) {
+		e.preventDefault();
+		storedMoves.push("right");
+	}, false);
+	
+	$id("advanceBtn").addEventListener("click", function(e) {
+		e.preventDefault();
+		storedMoves.push(parseInt($id("stepInput").value));
+	}, false);
+	
+	$id("runMazeBtn").addEventListener("click", function(e) {
+		e.preventDefault();
+		navRunning = true;
+	}, false);
+	
+	$id("deleteBtn").addEventListener("click", function(e) {
+		e.preventDefault();
+		storedMoves = ["start"];
+		missionStatus = "In Progress";
+		
+		// @todo reset player position
+		// reset values
+			// store "saved" values before moving
+		
+		currentAction = "";
+		navRunning = false;
+		
+		player.x = playerStart.x;
+		player.y = playerStart.y;
+		direction = 0;
+		
+		successTime = 0;
+		moveIndex = 0;
+		
+		$id("stepInput").value = 1;
+	}, false);
+};
+
+const kScale = 40;
+const kWaitFrames = 60; // time delay on screen
+
+let successTime = 0;
+
+let options = {
+	debug: true,
+	type: "graph",
+
+	graphScalar: kScale,
+	tickDistance: kScale,
+	gridlineDistance: kScale,
+	
+	gridStyle: "transparent",
+	xAxisStyle: "none",
+	yAxisStyle: "none",
+	tickStyle: "none",
+	tickLabelStyle: "transparent",
+	
+	width: 320,
+	height: 480,
+	
+	origin: [0, 0],
+	
+	images: {
+		"tank0": "img/tank_0.png",
+		"tank1": "img/tank_1.png",
+		"tank2": "img/tank_2.png",
+		"tank3": "img/tank_3.png",
+		"explosion0": "img/explosion_0.png",
+	},
+	
+	debugOptions: {}
+};
+
+let game = new CMGame(options);
+
+let startingLine = new CMSprite(game,
+	1 * kScale,
+	2 * kScale,
+	kScale,
+	kScale,
+	function(ctx) {
+		ctx.fillStyle = CMColor.LIGHT_GRAY;
+		ctx.fillRect(this.x, this.y, kScale, kScale);
+	});
+
+let goal = new CMSprite(game,
+	2 * kScale,
+	2 * kScale,
+	kScale,
+	kScale,
+	function(ctx) {
+		ctx.fillStyle = CMColor.GREEN;
+		ctx.fillRect(this.x, this.y, kScale, kScale);
+	});
+
+game.addSprites(startingLine, goal);
+
+let player = new CMSprite(game,
+	startingLine.x + .2 * kScale,
+	startingLine.y + .2 * kScale,
+	24,
+	24,
+	function(ctx) {
+		ctx.drawImage(game.images["tank"+ direction],
+			this.x,
+			this.y,
+			24,
+			24
+			);
+	},
+	"bounce",
+	{
+		layer: 100
+	});
+
+game.addSprite(player);
+
+game.onupdate = function(frameCount) {
+	if(navRunning) // don't move until player presses button to start
+	{
+		navigationFrameCount++; // to reset "zero" for modular timing
+		
+		if(navigationFrameCount % kWaitFrames === 0) // to slow things down
+		{
+			if(stepsBeforeNextMove > 0)
+			{
+				performWaitingMove();
+				stepsBeforeNextMove--;
+				return;
+			}
+			
+			// @todo: make move even if starts with just ["start"]
+			if(moveIndex < storedMoves.length) // do next move
+			{
+				let nextMove = storedMoves[moveIndex];
+				
+				if(nextMove === "start")
+				{
+					console.log("Starting maze...");
+					
+					// nothing told
+					if(storedMoves.length === 1)
+					{
+						register_wait(20);
+					}
+				}
+				else
+				if(nextMove === "left")
+				{
+					turn_left();
+				}
+				else
+				if(nextMove === "right")
+				{
+					turn_right();
+				}
+				else
+				{
+					register_wait(nextMove);
+				}
+				
+				moveIndex++;
+			}
+		}
+	}
+	else
+	if(missionStatus === "Success")
+	{
+		successTime++;
+		
+		if(successTime > 60)
+		{
+			// @todo move to next maze
+		}
+	}
+};
+
+game.ondraw = function(ctx) {
+	ctx.fillStyle = "blue";
+	ctx.font = "18px Times New Roman, serif";
+	
+	game.drawStringsCentered("bold 22px Arial, sans-serif", currentAction,
+	game.center.x, 24);
+	
+	ctx.fillText("Instructions:", 10, 300);
+	
+	let printableMoves = storedMoves.map(function(thatItem) {
+		if(typeof thatItem === "number")
+		{
+			return "wait(" + thatItem + ")";
+		}
+		else
+		if(thatItem === "start")
+		{
+			return "start()";
+		}
+		else
+		if(thatItem === "left")
+		{
+			return "turn_left()";
+		}
+		else
+		if(thatItem === "right")
+		{
+			return "turn_right()";
+		}
+	});
+	
+	if(printableMoves.length <= 3)
+	{
+		ctx.fillText("[" + printableMoves.join(", ") + "]", 10, 325);
+	}
+	else
+	{
+		ctx.fillText("[" + printableMoves.slice(0, 3).join(", ") + ",", 10, 325);
+		
+		for(let i = 3; i < printableMoves.length; i += 3)
+		{
+			ctx.fillText( printableMoves.slice(i, i + 3).join(", ") + ",",
+			10,
+			325 + i * 10);
+		}
+	}
+	
+	if(missionStatus === "Failed")
+	{
+		ctx.drawImage(
+			game.images["explosion0"],
+			player.x,
+			player.y,
+			player.width,
+			player.height
+		);
+		
+		ctx.fillStyle = CMColor.RED;
+		ctx.fillRect(game.center.x - 120,
+			game.center.y - 24,
+			240,
+			48);
+		
+		ctx.fillStyle = CMColor.ALMOST_WHITE;
+		game.drawStringsCentered("bold 24px Arial, sans-serif", "Mission Failed");
+	}
+	else
+	if(missionStatus === "Success")
+	{
+		ctx.fillStyle = CMColor.GREEN;
+		ctx.fillRect(game.center.x - 120,
+			game.center.y - 24,
+			240,
+			48);
+		
+		ctx.fillStyle = CMColor.ALMOST_WHITE;
+		game.drawStringsCentered("bold 24px Arial, sans-serif", "Mission Success");
+	}
+};
+
+/**
+ * Determines if player has reached the goal.
+ */
+function checkForWin()
+{
+	return false;
+}
+
+function turn_right()
+{
+	currentAction = "Turn right";
+	direction++;
+	direction %= 4;
+}
+
+function turn_left()
+{
+	currentAction = "Turn left";
+	direction--;
+	if(direction < 0)
+		direction += 4;
+}
+
+let stepsBeforeNextMove = 0;
+function register_wait(numSteps)
+{
+	currentAction = "waiting...";
+	stepsBeforeNextMove = numSteps;
+}
+
+/**
+ * Checks if player is hitting
+ * a maze wall.
+ */
+function collidingWithBorders()
+{
+	for(let sprite of thisMaze)
+	{
+		if(game.areColliding(player, sprite))
+		{
+			return true;
+		}
+	}
+	
+	return false;
+}
+
+/**
+ * Advance a step and
+ * handle other checks.
+ */
+function performWaitingMove()
+{
+	switch(direction)
+	{
+		case 0:
+		{
+			player.y -= .5 * kScale;
+			
+			// hitting a wall - push back and fail
+			if(collidingWithBorders())
+			{
+				player.y += .25 * kScale;
+				missionStatus = "Failed";
+				navRunning = false;
+			}
+			else
+			{
+				player.y -= .5 * kScale;
+			}
+			break;
+		}
+		case 1:
+		{
+			player.x += .5 * kScale;
+			
+			if(collidingWithBorders())
+			{
+				player.x -= .25 * kScale;
+				missionStatus = "Failed";
+				navRunning = false;
+			}
+			else
+			{
+				player.x += .5 * kScale;
+			}
+			break;
+		}
+		case 2:
+		{
+			player.y += .5 * kScale;
+			
+			if(collidingWithBorders())
+			{
+				player.y -= .25 * kScale;
+				missionStatus = "Failed";
+				navRunning = false;
+			}
+			else
+			{
+				player.y += .5 * kScale;
+			}
+			break;
+		}
+		case 3:
+		{
+			player.x -= .5 * kScale;
+			
+			if(collidingWithBorders())
+			{
+				player.x += .25 * kScale;
+				missionStatus = "Failed";
+				navRunning = false;
+			}
+			else
+			{
+				player.x -= .5 * kScale;
+			}
+			break;
+		}
+	}
+	
+	// @todo give a way to return to programming after fail
+
+	// Note: "collision" gets wonky with how player is drawn
+	if(goal.containsPoint(player.center))
+	{		
+		navRunning = false;
+		missionStatus = "Success";
+	}
+}
+
+let thisMaze = [];
+
+/**
+ * Develop next maze.
+ * @param {number} mazeNum - An index for which maze
+ */
+function createMaze(mazeNum)
+{
+	successTime = 0;
+	moveIndex = 0;
+	
+	game.removeSprites(thisMaze);
+	
+	let edgeWidth = 2; // .125 * kScale;
+	switch(mazeNum)
+	{
+		case 0:
+		{
+			startingLine.x = 3.5 * kScale;
+			startingLine.y = 3 * kScale;
+			
+			goal.x = startingLine.x;
+			goal.y = startingLine.y - 1 * kScale;
+			
+			thisMaze = [
+				new CMSprite(game,
+					startingLine.x,
+					startingLine.y - 1 * kScale,
+					1 * kScale,
+					edgeWidth,
+					CMColor.ORANGE),
+			
+				new CMSprite(game,
+					startingLine.x,
+					startingLine.y - 1 * kScale,
+					edgeWidth,
+					2 * kScale,
+					CMColor.ORANGE),
+				
+				new CMSprite(game,
+					startingLine.x + 1 * kScale,
+					startingLine.y - 1 * kScale,
+					edgeWidth,
+					2 * kScale,
+					CMColor.ORANGE),
+				
+				new CMSprite(game,
+					startingLine.x,
+					startingLine.y + 1 * kScale,
+					1 * kScale,
+					edgeWidth,
+					CMColor.ORANGE),
+			];
+			
+			player.x = startingLine.x + .2 * kScale;
+			player.y = startingLine.y + .2 * kScale;
+			break;
+		}
+		case 1:
+		{
+			startingLine.x = 3.5 * kScale;
+			startingLine.y = 4 * kScale;
+			
+			goal.x = startingLine.x;
+			goal.y = startingLine.y - 3 * kScale;
+			
+			thisMaze = [
+				new CMSprite(game,
+					startingLine.x,
+					startingLine.y - 3 * kScale,
+					1 * kScale,
+					edgeWidth,
+					CMColor.ORANGE),
+			
+				new CMSprite(game,
+					startingLine.x,
+					startingLine.y - 3 * kScale,
+					edgeWidth,
+					4 * kScale,
+					CMColor.ORANGE),
+				
+				new CMSprite(game,
+					startingLine.x + 1 * kScale,
+					startingLine.y - 3 * kScale,
+					edgeWidth,
+					4 * kScale,
+					CMColor.ORANGE),
+				
+				new CMSprite(game,
+					startingLine.x,
+					startingLine.y + 1 * kScale,
+					1 * kScale,
+					edgeWidth,
+					CMColor.ORANGE),
+			];
+			
+			player.x = startingLine.x + .2 * kScale;
+			player.y = startingLine.y + .2 * kScale;
+			break;
+		}
+		case 2:
+		{
+			startingLine.x = 3 * kScale;
+			startingLine.y = 3 * kScale;
+			
+			goal.x = 4 * kScale;
+			goal.y = 3 * kScale;
+			
+			thisMaze = [
+				new CMSprite(game,
+					startingLine.x,
+					startingLine.y,
+					edgeWidth,
+					1 * kScale,
+					CMColor.ORANGE),
+			
+				new CMSprite(game,
+					startingLine.x,
+					startingLine.y,
+					2 * kScale,
+					edgeWidth,
+					CMColor.ORANGE),
+				
+				new CMSprite(game,
+					startingLine.x,
+					startingLine.y + 1 * kScale,
+					2 * kScale,
+					edgeWidth,
+					CMColor.ORANGE),
+				
+				new CMSprite(game,
+					startingLine.x + 2 * kScale,
+					startingLine.y + 0,
+					edgeWidth,
+					1 * kScale,
+					CMColor.ORANGE),
+			];
+			
+			player.x = startingLine.x + .2 * kScale;
+			player.y = startingLine.y + .2 * kScale;
+			break;
+		}
+	}
+	
+	playerStart = new CMPoint(player.x, player.y);
+	
+	game.addSprites(
+		thisMaze
+	);
+}
+
+createMaze(1);
+</script>
+</body>
+</html>
