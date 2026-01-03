@@ -1,33 +1,128 @@
 
-IF started AND NOT currently_turning
-	THEN
-	move_forward(1)
+todo
+Next
+add a "display" array that says complex function names during small internal moves (i.e., say 'zigzag("left")' and not "turning left")
 
-Difficulty of current mazes
+- Create some simple mazes for learning complex functions (tutorial-ish)
+- Move currently identified "good" function mazes back
+- Create more mazes and add them (Lego)
 
-0 1
-1 1
-2 2
-3 2
-4 3
-5 4
-6 4
-7 5 (multiple turns) -- Maybe make it one less turn
-8 7 average maze, moves can get confusing
-9 8
-10 6/7 easy maze but a lot of small turns
-11 7 multiple turns, fairly easy maze
-12 6/7 different pattern (hollow blocks) but fairly easy to navigate and not many turns
-13 7/8 easy maze but a pain to program (and keep track of) would be useful for teaching functions (or loops) by letting player choose a pattern to repeat
+- Add a more interesting end screen
+- Add slight randomizations to each maze,
+	so replay is more interesting
+- Add a button next to "Programmed Instructions:" that lets player toggle the view between horizontal array and vertical list (let vertical list have bigger font, so it's an option if you have bad eyes)
+- Update tank drawing
+	Direction should be more clear (orange triangle?)
+	Wheels should move slightly
+- Add "view" option for complex functions
+	Shows function string
+	NOTE: only need ONE eye/view button per row (use IF/THEN in the code)
+- Add a "skip tutorial" button?
+
+- maybe... add a "dance" button
+	left, right, left, left, left, left
+	(returns back where it started)
+	Make this a bonus, or an easter egg
+- maybe give users the option to name/rename the complex functions themselves
+
+//
+
+update at every time step:
+	IF started AND NOT turning
+		THEN
+		move_forward(1)
+
+//
+
+Difficulty of current mazes:
+Name, original index, difficulty (1-10), notes
+"one up" 0 1
+"multiple up" 1 1
+"one left" 2 2
+"one right" 3 2
+"gun right" 4 3
+"gun right up" 5 4
+"hook right" 6 4
+"side z" 7 5 (multiple turns) -- Maybe make it one less turn
+"M" 8 7 average maze, moves can get confusing
+"curl out" 9 8
+"squiggles" 10 6/7 easy maze but a lot of small turns
+"platforms" 11 7 multiple turns, fairly easy maze
+"around left" 12 6/7 different pattern (hollow blocks) but fairly easy to navigate and not many turns
+"hollow walls" 13 7/8 easy maze but a pain to program (and keep track of) would be useful for teaching functions (or loops) by letting player choose a pattern to repeat
 
 // These are similar
-14 6/7
-15 6
-	16 6 // can just get rid of this one...
+"stairs" 14 6/7
+"small bends 1" 15 6
+	"small bends 2" 16 6 // can just get rid of this one...
 
-17 4 this one is kind of dumb...
-18 6 trickier maze, but easy to program
+"big middle 1" 17 4 this one is kind of dumb...
+"long to corner" 18 6 trickier maze, but easy to program
 	Maybe change the blocking line, move it to the top left
-19 8 tricky maze and a little work to program
-20 7 just kind of tedious. Feels like the maze could be just a little better...
-21 
+"fingers" 19 8 tricky maze and a little work to program
+"too tall" 20 7 just kind of tedious. Feels like the maze could be just a little better...
+
+
+//
+
+Mazes that work well with extra functions
+
+"M" 8
+"curl out" 9 (works well in both modes)
+"squiggles" 10 (works well in both modes)
+"platforms" 11 kind of works
+
+"stairs" 14 (definitely) stairs
+	or... no? Might need to rework it
+		or rework the numbers on zigzag
+	Yes, it works but not as expected
+
+"small bends 1" 15 pretty good
+"small bends 2" 16 pretty good (since 15 and 16 are similar, maybe make one happen before extra functions)
+
+"fingers" 19 very good
+"too tall" 20 pretty good
+
+
+//
+
+Add a timer?
+  (could make things more interesting)
+  BUT... also makes things a little stressful.
+  I think it's unnecessary.
+
+	Billy suggested maybe having obstacles where you have to enter another command like "jump" (or "jump_over_pit()")
+	I like the general idea,
+		though I do want to focus more
+		on programming concepts
+
+	Maybe have about 10 mazes AFTER the main
+	buttons are shown
+	then give a congratulations, and move into "function" mazes
+
+Could have lanes that go OVER others like a bridge,
+	or lanes that go UNDER others like a tunnel.
+	Note: this could hurt the simple/flat aesthetic.
+
+Could have quizzes, where
+the player sees an array of optional paths
+ and has to choose one.
+ The player is given an array and has to choose one of 4 mthods:
+ arr.pop()
+ arr.push( turn_left )
+ arr.splice(2, 1)
+ arr.reverse()
+
+
+//
+
+ * Possible functions:
+ *	sleep()
+ *  toggle_auto_mode()
+ *    turn_off_auto_move()
+ *  can_move_forward() // boolean
+ *     if(can_move_forward())
+          move_forward()
+ *
+ * What do I want people to learn?
+ 
