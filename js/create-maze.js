@@ -82,9 +82,7 @@ function createMaze(mazeNum)
 	thisMaze = [];
 	thisMazeDots = [];
 	
-	const mazeNames = [
-		"edit",
-		
+	const mazeNames = [		
 		"one up",
 		"multiple up",
 		"one left",
@@ -108,18 +106,93 @@ function createMaze(mazeNum)
 		"fingers",
 		"too tall",
 		
-		
-		"up down small"
+		"up down small",
+		"first custom"
 	];
 	
 	let mazeName = mazeNames[mazeNum];
-	
 	switch(mazeName)
 	{
 		// For testing/designing. Not a real maze.
 		case "edit":
 		{
 			enableMazeEditor();
+			break;
+		}
+		
+		case "first custom":
+		{
+			referenceOrigin.x = game.center.x - .5 * 8 * kScale;
+			referenceOrigin.y = (.5 * 288) - .5 * 8 * kScale;
+			
+			startingLine.x = referenceOrigin.x + 1 * kScale;
+			startingLine.y = referenceOrigin.y + 7 * kScale;
+			
+			goal.x = referenceOrigin.x + 2 * kScale;
+			goal.y = referenceOrigin.y + 0 * kScale;
+			
+			thisMaze = [
+				wall(0, 0, 8, 0),
+				wall(0, 0, 0, 8),
+				wall(8, 0, 0, 8),
+				wall(0, 8, 8, 0),
+				wall(3, 5, 1, 0),
+				wall(5, 5, 1, 0),
+				wall(6, 4, 1, 0),
+				wall(5, 4, 1, 0),
+				wall(4, 4, 1, 0),
+				wall(6, 6, 1, 0),
+				wall(5, 6, 1, 0),
+				wall(6, 3, 1, 0),
+				wall(6, 2, 1, 0),
+				wall(5, 2, 1, 0),
+				wall(5, 1, 1, 0),
+				wall(6, 1, 1, 0),
+				wall(7, 2, 1, 0),
+				wall(3, 1, 1, 0),
+				wall(2, 1, 1, 0),
+				wall(2, 2, 1, 0),
+				wall(1, 2, 1, 0),
+				wall(2, 3, 1, 0),
+				wall(1, 4, 1, 0),
+				wall(0, 4, 1, 0),
+				wall(0, 5, 1, 0),
+				wall(2, 6, 1, 0),
+				wall(3, 6, 1, 0),
+				wall(1, 7, 1, 0),
+				wall(2, 4, 1, 0),
+				wall(7, 5, 1, 0),
+				wall(2, 5, 0, 1),
+				wall(2, 4, 0, 1),
+				wall(1, 3, 0, 1),
+				wall(3, 2, 0, 1),
+				wall(5, 2, 0, 1),
+				wall(4, 1, 0, 1),
+				wall(4, 2, 0, 1),
+				wall(4, 3, 0, 1),
+				wall(4, 7, 0, 1),
+				wall(3, 6, 0, 1),
+				wall(5, 7, 0, 1),
+				wall(6, 6, 0, 1),
+				wall(7, 5, 0, 1),
+				wall(1, 1, 0, 1),
+				wall(1, 0, 0, 1),
+				wall(7, 7, 0, 1),
+				wall(1, 6, 0, 1),
+				wall(3, 4, 0, 1),
+				wall(4, 4, 0, 1),
+			];
+
+			for(let i = 0; i < 8; i++)
+			{
+				for(let j = 0; j < 8; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
+			}
 			break;
 		}
 		

@@ -474,6 +474,15 @@ button,
 {
 	color: rgb(0, 235, 0);
 }
+
+#cmAlert textarea
+{
+	position: relative;
+    left: -500px;
+    top: -50px;
+    width: 1000px;
+    min-height: 520px;
+}
 </style>
 </head>
 <body>
@@ -636,7 +645,7 @@ const kWaitFrames = 30; // time delay on screen - 60 seems about right (intentio
 
 let dotColor = "rgb(235, 235, 175)",
 	dotRadius = 2,
-	mazeIndex = 10,
+	mazeIndex = 0,
 	stepCounter = 0, // steps in current action
 	totalStepCounter = 0, // total steps through maze, for checking optimal route
 	direction = 0, // 0 - North, 1 - E, 2 - S, 3 - W
@@ -809,7 +818,7 @@ let options = {
 	debug: true,
 	type: "graph",
 
-	allowContextMenu: true,
+	// allowContextMenu: true,
 
 	graphScalar: kScale,
 	tickDistance: kScale,

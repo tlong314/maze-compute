@@ -17,7 +17,14 @@
 function enableMazeEditor()
 {
 	editMode = true;
-	let printMode = true;
+
+	// Note: 288 is y-position of instructions area
+	let availableHeight = 288;
+	
+	// whether to print maze code to the console
+	let printMode = false;
+	// ... or to a pop-up textarea element...
+	let textareaMode = false;
 	
 	let mw = 8;
 	let mh = 8;
@@ -27,13 +34,19 @@ function enableMazeEditor()
 	let mgy = 0;
 	let mhLines = "";
 	let mvLines = "";
+	let mhArr = [];
+	let mvArr = [];
+	
 	let offsetX = game.center.x - .5 * 8 * kScale;
-	let offsetY = .5 * 288 - .5 * 8 * kScale;
+	let offsetY = .5 * availableHeight - .5 * 8 * kScale;
 	let vMode = "s";
 
 	game.onkeydown = function(evt) {
 		if(evt.key === "p")
 			printMode = !printMode;
+		else
+		if(evt.key === "t")
+			textareaMode = !textareaMode;
 		else
 			vMode = evt.key;
 	};
@@ -43,29 +56,67 @@ function enableMazeEditor()
 		ctx.fillText(vMode, 20, 200);
 	};
 
-	game.onpressstart = function(point) {		
-		let x = CMGame.clamp(Math.floor((point.x - offsetX) / kScale), 0, mw - 1);
-		let y = CMGame.clamp(Math.floor((point.y - offsetY) / kScale), 0, mh - 1);
+	game.onpressstart = function(point) {
+		let x = CMGame.clamp(Math.round((point.x - offsetX) / kScale), 0, mw - 1);
+		let y = CMGame.clamp(Math.round((point.y - offsetY) / kScale), 0, mh - 1);
+		
+		if(vMode === "v")
+		{
+			y = CMGame.clamp(Math.floor((point.y - offsetY) / kScale), 0, mh - 1);
+		}
+		else
+		if(vMode === "h")
+		{
+			x = CMGame.clamp(Math.floor((point.x - offsetX) / kScale), 0, mw - 1);
+		}
+		
+		let proposedPoint = new CMPoint(x, y);
 		
 		switch(vMode)
 		{
 			case "v":
 			{
+				let canAddV = true;
+				for(let i = 0; i < mvArr.length; i++)
+				{
+					let existingPoint = mvArr[i];
+					if(existingPoint.isPoint(proposedPoint))
+					{
+						CMGame.pluckFrom(mvArr, existingPoint);
+						updateMaze();
+						return;
+					}
+				}
+				
 				if(mvLines === "")
 					mvLines += "" + x + ", " + y;
 				else
 					mvLines += ", " + x + ", " + y;
 				
+				mvArr.push(new CMPoint(x, y));
 				break;
 			}
 
 			case "h":
 			{
+				let canAddH = true;
+				for(let i = 0; i < mhArr.length; i++)
+				{
+					let existingPoint = mhArr[i];
+					if(existingPoint.isPoint(proposedPoint))
+					{
+						CMGame.pluckFrom(mhArr, existingPoint);
+						updateMaze();
+						return;
+					}
+				}
+				
 				if(mhLines === "")
 					mhLines += "" + x + ", " + y;
 				else
 					mhLines += ", " + x + ", " + y;
 				
+				mhArr.push(new CMPoint(x, y));
 				break;
 			}
 			
@@ -86,6 +137,57 @@ function enableMazeEditor()
 		
 		updateMaze();
 	};
+	
+	game.onrightclick = function(e) {
+		// changed to "toggle" method onclick
+		return;
+		
+		let ex = e.clientX - game.canvas.getBoundingClientRect().left;
+		let ey = e.clientY - game.canvas.getBoundingClientRect().top;
+		let point = {x: ex, y: ey};
+		
+		let x = CMGame.clamp(Math.round((point.x - offsetX) / kScale), 0, mw - 1);
+		let y = CMGame.clamp(Math.round((point.y - offsetY) / kScale), 0, mh - 1);
+		let proposedPoint = new CMPoint(x, y);
+		
+		if(vMode === "v")
+		{
+			y = CMGame.clamp(Math.floor((point.y - offsetY) / kScale), 0, mh - 1);
+		}
+		else
+		if(vMode === "h")
+		{
+			x = CMGame.clamp(Math.floor((point.x - offsetX) / kScale), 0, mw - 1);
+		}
+		
+		if(vMode === "v")
+		{
+			for(let i = 0; i < mvArr.length; i++)
+			{
+				let existingPoint = mvArr[i];
+				if(existingPoint.isPoint(proposedPoint))
+				{
+					CMGame.pluckFrom(mvArr, existingPoint);
+					updateMaze();
+					return;
+				}
+			}
+		}
+		else
+		if(vMode === "h")
+		{
+			for(let i = 0; i < mhArr.length; i++)
+			{
+				let existingPoint = mhArr[i];
+				if(existingPoint.isPoint(proposedPoint))
+				{
+					CMGame.pluckFrom(mhArr, existingPoint);
+					updateMaze();
+					return;
+				}
+			}			
+		}
+	};
 
 	/**
 	 * Gathers query variables and
@@ -100,8 +202,12 @@ function enableMazeEditor()
 			sy: msy,
 			gx: mgx,
 			gy: mgy,
-			ho: mhLines,
-			ve: mvLines
+			
+			hs: mhLines,
+			vs: mvLines,
+			
+			ha: mhArr,
+			va: mvArr
 		};
 		
 		buildMazeFromQuery(queryObject);
@@ -120,9 +226,6 @@ function enableMazeEditor()
 	 */
 	function buildMazeFromQuery(query)
 	{
-		// 288 is y-position of instructions area
-		let availableHeight = 288;
-		
 		/*
 			let exampleString = "game.url?w=3&h=5&sx=0&sy=0&gx=0&gy=0&h=0,1,2,2,4,4,5,5&v=3,2,0,0,4,8,9,1";
 			
@@ -133,8 +236,8 @@ function enableMazeEditor()
 			sy:0,
 			gx:0,
 			gy:0,
-			ho:"0,1,2,2,4,4,5,5",
-			ve:"3,2,0,0,4,8,9,1"
+			ho:"0,1,2,2,4,4,5,5", // or [{x: 0, y:1}], etc.
+			ve:"3,2,0,0,4,8,9,1" // or [{x: 3, y:2}], etc.
 			}
 		*/
 		
@@ -160,7 +263,8 @@ function enableMazeEditor()
 		let goalSquareY = parseInt( params.get("gy") || 0 );
 		
 		let hLines = [];
-		let hString = params.get("ho") || "";
+		/*
+		let hString = params.get("hs") || "";
 		if(hString !== "")
 		{
 			let hArray = hString.split(",");
@@ -172,9 +276,11 @@ function enableMazeEditor()
 				});
 			}
 		}
+		*/
 		
 		let vLines = [];
-		let vString = params.get("ve") || "";
+		/*
+		let vString = params.get("vs") || "";
 		if(vString !== "")
 		{
 			let vArray = vString.split(",");
@@ -184,6 +290,27 @@ function enableMazeEditor()
 					x: parseInt(vArray[i]) || 0,
 					y: parseInt(vArray[i + 1]) || 0
 				});
+			}
+		}
+		*/
+		
+		let hA = params.get("ha");
+		if(hA.length > 0)
+		{
+			hLines = [];
+			for(let i = 0; i < hA.length; i++)
+			{
+				hLines.push(new CMPoint(hA[i].x, hA[i].y));
+			}
+		}
+		
+		let vA = params.get("va");
+		if(vA.length > 0)
+		{
+			vLines = [];
+			for(let i = 0; i < vA.length; i++)
+			{
+				vLines.push(new CMPoint(vA[i].x, vA[i].y));
 			}
 		}
 		
@@ -257,35 +384,31 @@ function enableMazeEditor()
 		goal.y = referenceOrigin.y + ${goalSquareY} * kScale;
 		
 		thisMaze = [
-			// outer walls
 			wall(0, 0, ${mazeWidthSquares}, 0),
 			wall(0, 0, 0, ${mazeHeightSquares}),
 			wall(${mazeWidthSquares}, 0, 0, ${mazeHeightSquares}),
-			wall(0, ${mazeHeightSquares}, ${mazeWidthSquares}, 0)
-		];
-		`;
+			wall(0, ${mazeHeightSquares}, ${mazeWidthSquares}, 0),
+`;
 		
-		for(let line in hLines)
+		for(let line of hLines)
 		{
 			mazeCodeString +=
-			`
-			thisMaze.push(
-				wall(${line.x}, ${line.y}, 1, 0)
-			);
-			`;
+`			wall(${line.x}, ${line.y}, 1, 0),
+`;
 		}
 		
-		for(let line in vLines)
+		for(let line of vLines)
 		{
 			mazeCodeString +=
-			`
-			thisMaze.push(
-				wall(${line.x}, ${line.y}, 0, 1)
-			);
-			`;
+`			wall(${line.x}, ${line.y}, 0, 1),
+`;
 		}
 
-	mazeCodeString += `
+		mazeCodeString +=
+`		];
+`;
+
+		mazeCodeString += `
 		for(let i = 0; i < ${mazeWidthSquares}; i++)
 		{
 			for(let j = 0; j < ${mazeHeightSquares}; j++)
@@ -301,6 +424,14 @@ function enableMazeEditor()
 		if(printMode)
 			console.log(mazeCodeString);
 		
+		if(textareaMode)
+		{
+			game.alert(`
+			<textarea name="mazeCode">
+			${mazeCodeString}
+			</textarea>
+			`);
+		}
 		return mazeCodeString;
 	}
 			
@@ -315,4 +446,5 @@ function disableMazeEditor()
 	game.onkeydown = CMGame.noop;
 	game.onafterdraw = CMGame.noop;
 	game.onpressstart = CMGame.noop;
+	game.onrightclick = CMGame.noop;
 }
