@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="cm-black">
+<html class="cm-almost_black">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0" />
@@ -58,8 +58,10 @@
 {
 	left: 188px;
 	width: 32px;
-	min-width: 32px;	
+	min-width: 32px;
 	font-size: medium;
+	
+	font-family: monospace, Times New Roman, serif;
 }
 
 #cmWrapper input[type="number"]
@@ -87,7 +89,7 @@ button,
 	transition: opacity 1s ease-in;
 }
 
-.hidden2
+.hidden
 {
 	opacity: 0;
 	display: none;
@@ -167,6 +169,22 @@ button,
 	height: 140px;
 	height: 182px;
 	color: white;
+}
+
+#functionButtonHolder button.eye
+{
+	min-width: 24px;
+    max-width: 24px;
+    width: 24px;
+	min-height: 30px;
+	height: 30px;
+    color: lightgray;
+    background: gray;
+}
+
+#functionButtonHolder button.eye img
+{
+	vertical-align: middle;
 }
 
 #numberButtonInstructions
@@ -254,6 +272,8 @@ button,
 	top: 95px;
 	
 	background-color: rgb(235, 200, 200);
+	
+	font-weight: bold;
 }
 
 #functionButtonArea
@@ -261,36 +281,56 @@ button,
 	background: gray;
 	position: absolute;
     left: 10px;
-    top: 20px;
+    top: 16px;
+	
+	padding-top: 4px;
     width: 290px;
-    height: 142px;
+    height: 148px;
 }
 
 #functionButtonHolder button
 {
+	/* 136px width with 14px font was nice but big */
 	padding: 0;
-	min-width: 220px;
-	max-width: 220px;
-	width: 220px;
+	min-width: 120px;
+	max-width: 120px;
+	width: 120px;
 	min-height: 30px;
 	max-height: 30px;
 	height: 30px;
-	color: black;margin: 3px 2px;
+	color: black;
+	margin: 3px 2px;
+	font-size: 12px;
 	
 	position: static;
+	
+	background: black;
+	color: rgb(0, 235, 0);
 }
 
-#functionButtonHolder button#fbuttonX
+#functionButtonHolder button#fbuttonX,
+#cbuttonX_turnAround,
+#cbuttonX_goAround,
+#cbuttonX_zigzag,
+#cbuttonX_turnCorner
 {
 	position: absolute;
-	right: 5px;
+	right: 6px;
 	top: 5px;
 	margin: 0;
 	min-width: 30px;
 	max-width: 30px;
 	width: 30px;
+	color: black;
+	min-height: 1em;
+	font-weight: bold;
 	
 	background-color: rgb(235, 200, 200);
+}
+
+#functionButtonHolder button#fbuttonX
+{
+	font-size: 16px;
 }
 
 #programmedInstructionsSpan
@@ -304,6 +344,20 @@ button,
 	box-sizing: border-box;
 	display: inline-block;
 	border: none;
+}
+
+#cmWrapper button#printToggleBtn
+{
+	position: absolute;
+    right: 5px;
+    min-width: 44px;
+    width: 20px;
+    top: 3px;
+    height: 22px;
+    min-height: 22px;
+    padding: 0;
+    font: 12px / 12px Arial, sans-serif;
+    bottom: unset;
 }
 
 #movesDisplay
@@ -321,15 +375,22 @@ button,
 	color: rgb(0, 235, 0);
 	color: rgb(131, 215, 131);
 	color: rgb(227, 229, 227);
+	color: rgb(0, 235, 0);
 
 	border: none;
 	box-sizing: border-box;
 	padding: 4px 6px;
 }
 
-#movesDisplay, #movesDisplay span
+#movesDisplay span
 {
 	font: 16px/20px Times New Roman, serif;
+}
+
+#movesDisplay.large,
+#movesDisplay.large span
+{
+	font: 18px/27px Times New Roman, serif;
 }
 
 #movesDisplay span.str
@@ -347,6 +408,17 @@ button,
 #movesDisplay span.smallest
 {
 	font-size: xx-small;
+}
+
+.game-won #programmedInstructionsSpan
+{
+	top: 333px;
+}
+
+.game-won #movesDisplay
+{
+	height: 64px;
+	top: 360px;
 }
 
 @keyframes blue-fade {
@@ -392,39 +464,98 @@ button,
 	animation-fill-mode: forwards;
 }
 
-#runMazeBtnInstructions
+.blue-highlight.blue-highlight-long
 {
-	position: absolute;
-	top: 200px;
-	box-sizing: border-box;
-	padding: 4px 8px;
-	
-	display: none;
+	animation-iteration-count: 3;
 }
 
 .str
 {
-	color: orange;
+	color: rgb(255, 180, 42);
 }
 
-.num
+.num,
+.number
 {
 	color: yellow;
+	color: rgb(236, 236, 124);
 }
 
 .bracket
 {
 	color: rgb(156, 156, 156);
+	
+	color: rgb(131, 215, 131);
 }
 
 .comma
 {
 	color: #c5c5c5a;
+	
+	color: rgb(131, 215, 131);
 }
 
 .comment
 {
 	color: rgb(179, 179, 179);
+}
+
+.message
+{
+	display: inline-block;
+}
+
+.cm-cs-func
+{
+	
+}
+
+.cm-cs-var
+{
+	color: #faca72;
+	color: rgb(255, 180, 42);
+}
+
+#codeViewer_turnAround,
+#codeViewer_zigzag,
+#codeViewer_goAround,
+#codeViewer_turnCorner
+{
+	display: none;
+}
+
+.code-view
+{
+	position: absolute;
+	top: 0px;
+	left: 5px;
+	
+	background: rgba(0, 0, 0, 0.95);
+	color: rgb(220, 221, 222);
+	width: 310px;
+	height: 480px;
+	padding: 0px 12px;
+	
+	box-sizing: border-box;
+}
+
+.keyword
+{
+	color: rgb(0, 235, 0);
+}
+
+#cmAlert textarea
+{
+	position: relative;
+    left: -500px;
+    top: -50px;
+    width: 1000px;
+    min-height: 520px;
+}
+
+code
+{
+	font-family: monospace, Times New Roman, serif;
 }
 </style>
 </head>
@@ -460,9 +591,13 @@ button,
 	
 	<span id="programmedInstructionsSpan" class="cm-gray cm-text-white hidden">
 		Programmed Instructions:
+		
+		<button id="printToggleBtn">
+			View
+		</button>
 	</span>
 	
-	<div id="movesDisplay" spellcheck="false" class="hidden" readonly>
+	<div id="movesDisplay" class="hidden cm-pointer-events">
 	<span class='comment'> // This screen just shows your moves...</span>
 	<br>
 	<span class="bracket">[</span>start()<span class="bracket">]</span>
@@ -472,15 +607,6 @@ button,
 	turn(<span class='str'>"right"</span>)
 	wait(<span class='num'>3</span>)<span class="bracket">]</span>
 	-->
-	</div>
-	
-	<div id="runMazeBtnInstructions">
-		- Get the tank to the goal.
-		<br>
-		- Your instructions
-		automatically include a "start()" function.
-		<br>
-		- In this game, once the tank has started it must keep moving at each "time step" (either turn or move forward).
 	</div>
 
 	<div id="buttonHolder">
@@ -496,7 +622,7 @@ button,
 		</button>
 		<input type="number" min="0" step="1" value="1" id="stepInput" class="hidden none" />
 		
-		<button id="fBtn" class="cm-variable cm-almost_black cm-text-white hidden">
+		<button id="fBtn" class="cm-almost_black cm-text-white hidden">
 			f
 		</button>
 		<button id="runMazeBtn" class="cm-green cm-text-white">
@@ -514,7 +640,7 @@ button,
 			receiving next
 			instruction.
 		</div>
-	
+		
 		<div id="numberButtonArea">
 			<button id="button1">1</button>
 			<button id="button2">2</button>
@@ -528,25 +654,153 @@ button,
 			
 			<button id="button7">7</button>
 			<button id="button8">8</button>
-			<button id="buttonX">x</button>
+			<button id="buttonX">&times;</button>
 		</div>
 	</div>
 	<div id="functionButtonHolder">
 		<div id="functionButtonArea">
 			<button id="button1f">turn_around( )</button>
-			<br/>
-			<button id="button2f">zigzag(way)</button>
-			<br/>
-			<button id="button3f">pass_corner(way)</button>
+			<button id="button1fEye" class="eye"><img src="img/eye.png" width="15" height="auto" /></button>
 			<br/>
 			
-			<button id="button4f">sneak_around(way)</button>
+			<button id="button3f">turn_corner(<span class="cm-cs-var">"left"</span>)</button>
+			<button id="button3ff">turn_corner(<span class="cm-cs-var">"right"</span>)</button>
+			<button id="button3fEye" class="eye"><img src="img/eye.png" width="15" height="auto" /></button>
+			<br/>
 			
-			<button id="fbuttonX">x</button>
+			<button id="button4f">go_around(<span class="cm-cs-var">"left"</span>)</button>	
+			<button id="button4ff">go_around(<span class="cm-cs-var">"right"</span>)</button>
+			<button id="button4fEye" class="eye"><img src="img/eye.png" width="15" height="auto" /></button>
+			<br/>
+			
+			<button id="button2f">zigzag(<span class="cm-cs-var">"left"</span>)</button>
+			<button id="button2ff">zigzag(<span class="cm-cs-var">"right"</span>)</button>
+			<button id="button2fEye" class="eye"><img src="img/eye.png" width="15" height="auto" /></button>
+			<br/>
+			<button id="fbuttonX">&times;</button>
 		</div>
+	</div>
+	
+	<div id="codeViewer_turnAround" class="code-view">
+<span class="message comment">
+Each of the 4 extra functions<br>
+calls a set of other instructions.<br>
+<br>
+Functions can be written in<br>
+different ways, but this code can<br>
+give you an idea about what will<br>
+happen when the function is called.<br>
+</span>
+<br>
+<br>
+<hr>
+<br>
+		<code>
+<span class="comment">/**<br>
+&nbsp;* Turns the tank until it<br>
+&nbsp;* faces the other direction.<br>
+&nbsp;*/</span><br>
+<span class="keyword">function</span> turn_around()<br>
+<span class="bracket">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// turning right ends the same</span><br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;turn_left();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;turn_left();<br>
+<span class="bracket">}</span><br>
+		</code>
+	
+		<button id="cbuttonX_turnAround" class="c-buttonX">&times;</button>
+	</div>
+
+	<div id="codeViewer_zigzag" class="code-view">
+		<code>
+<span class="comment">/**<br>
+&nbsp;* Moves forward, side, forward<br>
+&nbsp;* @param way - "right" or "left"<br>
+&nbsp;*/</span><br>
+<span class="keyword">function</span> zigzag( way )<br>
+<span class="bracket">{</span>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span>(way <span class="keyword">is</span> <span class="str">"left"</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_left();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_right();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">}</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">else</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span>(way <span class="keyword">is</span> <span class="str">"right"</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_right();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_left();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">}</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+<span class="bracket">}</span><br>
+		</code>
+
+		<button id="cbuttonX_zigzag" class="c-buttonX">&times;</button>
+	</div>
+	
+	<div id="codeViewer_turnCorner" class="code-view">
+		<code>
+<span class="comment">/**<br>
+&nbsp;* Moves up and to the side<br>
+&nbsp;* @param way - "right" or "left"<br>
+&nbsp;*/</span><br>
+<span class="keyword">function</span> turn_corner( way )<br>
+<span class="bracket">{</span>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span>(way <span class="keyword">is</span> <span class="str">"left"</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_left();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">}</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">else</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_right();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">}</span><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+<span class="bracket">}</span><br>
+		</code>
+
+		<button id="cbuttonX_turnCorner" class="c-buttonX">&times;</button>
+	</div>
+	
+		<div id="codeViewer_goAround" class="code-view">
+		<code>
+<span class="comment">/**<br>
+&nbsp;* Curls around a wall<br>
+&nbsp;* @param way - "right" or "left"<br>
+&nbsp;*/</span><br>
+<span class="keyword">function</span> go_around( way )<br>
+<span class="bracket">{</span>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span>(way <span class="keyword">is</span> <span class="str">"left"</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_left();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_left();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">}</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">else</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span>(way <span class="keyword">is</span> <span class="str">"right"</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_right();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_right();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">}</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+<span class="bracket">}</span><br>
+		</code>
+
+		<button id="cbuttonX_goAround" class="c-buttonX">&times;</button>
 	</div>
 </div>
 <script src="../../scripts/cmgame/js/cmgame.js"></script>
+<script src="js/create-maze.js"></script>
+<script src="js/maze-editor.js"></script>
 <script>
 
 /**
@@ -557,37 +811,6 @@ button,
  *
  * @copyright 2025 Tim S. Long
  *
- * @todo
- * Add a timer?
- * 	(could make things more interesting)
-
-	Billy suggested maybe having obstacles where you have to enter another command like "jump" (or "jump_over_pit()")
-	I like the general idea,
-		though I do want to focus more
-		on programming concepts
-
-	Maybe have about 10 mazes AFTER the main
-	buttons are shown
-	then give a congratulations, and move into "function" mazes
-
-Could have quizzes, where
-the player sees an array of optional paths
- and has to choose one.
- The player is given an array and has to choose one of 4 mthods:
- arr.pop()
- arr.push( turn_left )
- arr.splice(2, 1)
- arr.reverse()
-
- * Possible functions:
- *	sleep()
- *  toggle_auto_mode()
- *    turn_off_auto_move()
- *  can_move_forward() // boolean
- *     if(can_move_forward())
-          move_forward()
- *
- * What do I want people to learn?
  */
 
 "use strict";
@@ -596,6 +819,7 @@ window.$id = document.getElementById.bind(document);
 
 const kScale = 30;
 const kWaitFrames = 30; // time delay on screen - 60 seems about right (intentionally slow)
+const kDots = "..."; // represents a waiting move
 
 let dotColor = "rgb(235, 235, 175)",
 	dotRadius = 2,
@@ -603,7 +827,8 @@ let dotColor = "rgb(235, 235, 175)",
 	stepCounter = 0, // steps in current action
 	totalStepCounter = 0, // total steps through maze, for checking optimal route
 	direction = 0, // 0 - North, 1 - E, 2 - S, 3 - W
-	currentAction = "",
+	currentAction = "", // internal
+	currentHeader = "", // display on top of screen
 	navigationFrameCount = -1, // frames from start of moving through maze
 	missionStatus = "In Progress", // Failed, Success, In Progress
 	navRunning = false, // moving through maze
@@ -611,38 +836,29 @@ let dotColor = "rgb(235, 235, 175)",
 	stepsBeforeNextMove = 0,
 	playerStart = new CMPoint(),
 	edgeWidth = 2,
-	edgeColor = "black", // CMColor.ORANGE,
+	edgeColor = "black",
 	gameWon = false,
 	blueTextColor = "rgb(25, 15, 235)",
 	moveIndex = 0,
 	thisMaze = [],
 	thisMazeDots = [],
 	storedMoves = ["start"],
-	storedMovesSimplified = ["start"];
+	movesForBlackScreen = ["start"],
+	movesForHeader = ["start"],
+	editMode = false,
+	verticalTextMode = false,
+	hiddenGoal = false;
 
 CMGame.onpageload = function() {
 	$id("leftBtn").addEventListener("click", function(e) {
 		e.preventDefault();
-		addMove("left");
-		
-		/*
-		// @todo Remove after designs are done
-		game.doodles.pop();
-		*/
+		addMove("left", true);
 	}, false);
 	
 	$id("rightBtn").addEventListener("click", function(e) {
 		e.preventDefault();
-		addMove("right");
+		addMove("right", true);
 	}, false);
-	
-	/*
-	// Old version - feels too complicated
-	$id("advanceBtn").addEventListener("click", function(e) {
-		e.preventDefault();
-		addMove(parseInt($id("stepInput").value));
-	}, false);
-	*/
 	
 	$id("advanceBtn").addEventListener("click", function(e) {
 		e.preventDefault();
@@ -665,27 +881,73 @@ CMGame.onpageload = function() {
 	
 	$id("deleteBtn").addEventListener("click", function(e) {
 		e.preventDefault();
-		/*
-		addMove("start", true);
-		missionStatus = "In Progress";
-		currentAction = "";
-		navRunning = false;
 		
-		player.x = playerStart.x;
-		player.y = playerStart.y;
-		direction = 0;
+		let lastMove = movesForBlackScreen.pop();
+		let timesToPopMoves = 0;
 		
-		successOrFailedTime = 0;
-		moveIndex = 0;
+		if(typeof lastMove === "number")
+		{
+			timesToPopMoves = 1;
+		}
+		else
+		{
+			switch(lastMove.replace(/\((.+)?\)/, ""))
+			{
+				case "start":
+				case "left":
+				case "right":
+				{
+					timesToPopMoves = 1;
+					break;
+				}
+				case "turn_around":
+				{
+					timesToPopMoves = 2;
+					break;
+				}
+				case "zigzag":
+				{
+					timesToPopMoves = 5;
+					break;
+				}
+				case "turn_corner":
+				{
+					timesToPopMoves = 3;
+					break;
+				}
+				case "go_around":
+				{
+					timesToPopMoves = 5;
+					break;
+				}
+			}
+		}
 		
-		$id("stepInput").value = 1;
-		*/
+		for(let i = 0; i < timesToPopMoves; i++)
+		{
+			// Popping undoneMove as part of lastMove
+			let undoneMove = storedMoves.pop();
+			movesForHeader.pop();
+		}
 		
-		storedMoves.pop();
 		printMovesToScreen();
+	}, false);
+	
+	$id("printToggleBtn").addEventListener("click", function(e) {
+		e.preventDefault();
 		
-		// @todo Remove after designs are done
-		// game.clearDoodles();
+		if(verticalTextMode)
+		{
+			verticalTextMode = false;
+			$id("movesDisplay").classList.remove("large");
+		}
+		else
+		{
+			verticalTextMode = true;
+			$id("movesDisplay").classList.add("large");
+		}
+		
+		printMovesToScreen();
 	}, false);
 	
 	$id("buttonX").addEventListener("click", function(e) {
@@ -698,14 +960,80 @@ CMGame.onpageload = function() {
 		$id("functionButtonHolder").style.display = "none";
 	}, false);
 	
-	for(let i = 1; i < 8; i++)
+	$id("button1fEye").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_turnAround").style.display = "block";
+	}, false);
+	
+	$id("button2fEye").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_zigzag").style.display = "block";
+	}, false);
+	
+	$id("button3fEye").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_turnCorner").style.display = "block";
+	}, false);
+	
+	$id("button4fEye").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_goAround").style.display = "block";
+	}, false);
+	
+	$id("cbuttonX_turnCorner").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_turnCorner").style.display = "none";
+	}, false);
+	
+	$id("cbuttonX_turnAround").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_turnAround").style.display = "none";
+	}, false);
+	
+	$id("cbuttonX_goAround").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_goAround").style.display = "none";
+	}, false);
+	
+	$id("cbuttonX_zigzag").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_zigzag").style.display = "none";
+	}, false);
+	
+	for(let i = 1; i <= 8; i++)
 	{
 		$id("button" + i).addEventListener("click", function(e) {
 			e.preventDefault();
 			$id("stepInput").value = i;
-			addMove(i);
+			addMove(i, true);
 			$id("numberButtonHolder").style.display = "none";
 		}, false);
+	}
+	
+	for(let i = 1; i < 5; i++)
+	{
+		$id("button" + i + "f").addEventListener("click", function(e) {
+				e.preventDefault();
+				
+				let funcName = ["turn_around", "zigzag", "turn_corner", "go_around"][i - 1];
+				
+				buildFunc(funcName, "left");
+				
+				$id("functionButtonHolder").style.display = "none";
+			}, false);
+		
+		if(i === 1)
+			continue;
+		
+		$id("button" + i + "ff").addEventListener("click", function(e) {
+				e.preventDefault();
+				
+				let funcName = ["turn_around", "zigzag", "turn_corner", "go_around"][i - 1];
+				
+				buildFunc(funcName, "right");
+				
+				$id("functionButtonHolder").style.display = "none";
+			}, false);
 	}
 };
 
@@ -713,7 +1041,7 @@ let options = {
 	debug: true,
 	type: "graph",
 
-	allowContextMenu: true,
+	// allowContextMenu: true,
 
 	graphScalar: kScale,
 	tickDistance: kScale,
@@ -734,16 +1062,16 @@ let options = {
 	origin: [0, 0],
 	
 	images: {
-		"tank0": "img/tank_0.png",
-		"tank1": "img/tank_1.png",
-		"tank2": "img/tank_2.png",
-		"tank3": "img/tank_3.png",
+		"tank0": "img/tank18_0.png",
+		"tank1": "img/tank18_1.png",
+		"tank2": "img/tank18_2.png",
+		"tank3": "img/tank18_3.png",
 		"explosion0": "img/explosion_0.png",
 		"explosion1": "img/explosion_1.png",
 		"goal": "img/goal_200_new.png"
 	},
 	
-	onstart: function() {
+	onstart: function() {	
 		createMaze(mazeIndex);
 	},
 	
@@ -754,16 +1082,6 @@ let options = {
 		lineWidth: 2
 	},
 	*/
-	
-	debugOptions: {
-		/*
-		gridStyle: "transparent",
-		xAxisStyle: "none",
-		yAxisStyle: "none",
-		tickStyle: "none",
-		tickLabelStyle: "transparent"
-		*/
-	}
 };
 
 let game = new CMGame(options);
@@ -789,7 +1107,17 @@ let goal = new CMSprite(game,
 	2 * kScale,
 	kScale,
 	kScale,
-	game.images["goal"]);
+	function(ctx)
+	{
+		if(!hiddenGoal)
+		{
+			ctx.drawImage(game.images["goal"],
+				this.x,
+				this.y,
+				this.width,
+				this.height);
+		}
+	});
 
 goal.layer = 10;
 
@@ -899,7 +1227,8 @@ game.onupdate = function(frameCount) {
 						registerWait(20);
 					}
 					
-					currentAction = "Starting";
+					currentAction = "starting";
+					currentHeader = "starting";
 				}
 				else
 				if(nextMove === "left")
@@ -945,8 +1274,8 @@ game.onupdate = function(frameCount) {
 
 game.ondraw = function(ctx) {
 	ctx.fillStyle = blueTextColor;
-
-	if(currentAction === "...")
+	
+	if(currentHeader === kDots)
 	{
 		let actionAnimation = "";
 		let refNum = game.frameCount % 60;
@@ -975,61 +1304,12 @@ game.ondraw = function(ctx) {
 	else
 	{
 		game.drawStringsCentered("bold 22px Arial, sans-serif",
-			currentAction,
+			currentHeader,
 			game.center.x, 24);
 	}
 	
 	ctx.fillStyle = blueTextColor;
 	ctx.font = "18px Times New Roman, serif";
-	
-	let printableMoves = storedMoves.map(function(thatItem) {
-		if(typeof thatItem === "number")
-		{
-			return "wait(" + thatItem + ")";
-		}
-		else
-		if(thatItem === "start")
-		{
-			return "start(<span class='font-size: smallest;'> </span>)";
-		}
-		else
-		if(thatItem === "left")
-		{
-			return "turn_left(<span class='font-size: smallest;'> </span>)";
-		}
-		else
-		if(thatItem === "right")
-		{
-			return "turn_right(<span class='font-size: smallest;'> </span>)";
-		}
-	});
-	
-	/*
-	if(printableMoves.length <= 3)
-	{
-		ctx.fillText("[" + printableMoves.join(", ") + "]", 10, 325);
-	}
-	else
-	{
-		ctx.fillText("[" + printableMoves.slice(0, 3).join(", ") + ",", 10, 325);
-		
-		for(let i = 3; i < printableMoves.length; i += 3)
-		{
-			if(i + 3 >= printableMoves.length)
-			{
-				ctx.fillText( printableMoves.slice(i, i + 3).join(", ") + "]",
-				10,
-				325 + i * 10);
-			}
-			else
-			{
-				ctx.fillText( printableMoves.slice(i, i + 3).join(", ") + ",",
-				10,
-				325 + i * 10);
-			}
-		}
-	}
-	*/
 	
 	if(missionStatus === "Failed")
 	{
@@ -1040,17 +1320,6 @@ game.ondraw = function(ctx) {
 			player.width,
 			player.height
 		);
-		
-		/*
-		game.drawRotatedImage(
-			game.images["explosion1"],
-			player.x,
-			player.y,
-			player.width,
-			player.height,
-			Math.floor(game.frameCount / 5) % 4 * (Math.PI / 2)
-		);
-		*/
 		
 		ctx.fillStyle = CMColor.RED;
 		ctx.fillRect(game.center.x - 120,
@@ -1102,11 +1371,13 @@ function checkForWin()
 /**
  * Turns the player clockwise by
  * 90 degrees.
- * @todo Turn into an animation, spanning 1 simulation frame
+ * Animation is handled in draw().
  */
 function turn_right()
 {
 	currentAction = "Turning right";
+	currentHeader = movesForHeader[ moveIndex ] || kDots;
+	
 	direction++;
 	direction %= 4;
 }
@@ -1114,11 +1385,13 @@ function turn_right()
 /**
  * Turns the player counter-clockwise by
  * 90 degrees.
- * @todo Turn into an animation, spanning 1 simulation frame
+ * Animation is handled in draw().
  */
 function turn_left()
 {
 	currentAction = "Turning left";
+	currentHeader = movesForHeader[ moveIndex ] || kDots;
+	
 	direction--;
 	if(direction < 0)
 		direction += 4;
@@ -1136,11 +1409,13 @@ function turn_left()
  */
 function registerWait(numSteps, implicit)
 {
-	currentAction = "...";
+	currentAction = kDots;
 	stepsBeforeNextMove = numSteps;
 	
 	if(implicit)
-		currentAction = "...";
+		currentAction = kDots;
+	
+	currentHeader = movesForHeader[ moveIndex ] || kDots;
 }
 
 /**
@@ -1167,9 +1442,10 @@ function collidingWithBorders()
 function performWaitingMove()
 {
 	if(storedMoves.length === 1 &&
-			currentAction === "Starting")
+			currentAction === "starting")
 	{
-		currentAction = "...";
+		currentAction = kDots;
+		currentHeader = kDots;
 	}
 
 	switch(direction)
@@ -1260,6 +1536,7 @@ function resetValues()
 	successOrFailedTime = 0;
 	missionStatus = "In Progress";
 	currentAction = "";
+	currentHeader = "";
 
 	stepCounter = 0;
 	totalStepCounter = 0;
@@ -1272,7 +1549,7 @@ function resetValues()
 		
 	$id("stepInput").disabled = false;
 
-	addMove("start", true);
+	clearMoves();
 	moveIndex = 0;
 	
 	$id("runMazeBtn").disabled = false;
@@ -1347,1949 +1624,30 @@ function dot(x, y)
 }
 
 /**
- * Develop next maze.
- * @param {number} mazeNum - An index for which maze
- */
-function createMaze(mazeNum)
-{
-	resetValues();
-	
-	switch(mazeNum)
-	{
-		case 0:
-		{
-			$id("runMazeBtn").classList.add("blue-highlight");
-			break;
-		}
-		case 1:
-		{
-			$id("programmedInstructionsSpan").classList.remove("hidden");
-			$id("movesDisplay").classList.remove("hidden");
-			
-			$id("runMazeBtn").classList.remove("blue-highlight");
-			
-			setTimeout(function() {
-				$id("runMazeBtn").classList.add("blue-highlight");
-			}, 1000);
-			break;
-		}
-		case 2:
-		{
-			$id("leftBtn").classList.remove("hidden");
-			
-			$id("leftBtn").classList.add("blue-highlight");
-			
-			$id("deleteBtn").classList.remove("hidden");
-			
-			$id("addMoveSpan").innerHTML = "Add move or start engine:";
-			break;
-		}
-		case 3:
-		{
-			$id("leftBtn").classList.remove("blue-highlight");
-			
-			$id("rightBtn").classList.remove("hidden");
-			
-			$id("rightBtn").classList.add("blue-highlight");
-			break;
-		}
-		case 4:
-		{
-			$id("rightBtn").classList.remove("blue-highlight");
-			
-			$id("advanceBtn").classList.remove("hidden");
-			
-			$id("advanceBtn").classList.add("blue-highlight");
-			
-			$id("stepInput").classList.remove("hidden");
-			break;
-		}
-		case 5:
-		{
-			$id("advanceBtn").classList.remove("blue-highlight");
-			
-			$id("addMoveSpan").classList.add("hidden");
-			break;
-		}
-	}
-	
-	game.removeSprites(thisMaze);
-	game.removeSprites(thisMazeDots);
-	
-	thisMaze = [];
-	thisMazeDots = [];
-	
-	switch(mazeNum)
-	{
-		case 0:
-		{
-			referenceOrigin.x = game.center.x - .5 * kScale;
-			referenceOrigin.y = 4 * kScale;
-			
-			startingLine.x = referenceOrigin.x;
-			startingLine.y = referenceOrigin.y + 1 * kScale;
-			
-			goal.x = referenceOrigin.x;
-			goal.y = referenceOrigin.y;
-			
-			thisMaze = [
-				wall(0,
-					0,
-					1,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					2),
-				
-				wall(1,
-					0,
-					0,
-					2),
-					
-				wall(0,
-					2,
-					1,
-					0)
-			];
-			
-			break;
-		}
-		case 1:
-		{
-			referenceOrigin.x = game.center.x - .5 * kScale;
-			referenceOrigin.y = 2 * kScale;
-			
-			startingLine.x = referenceOrigin.x;
-			startingLine.y = referenceOrigin.y + 3 * kScale;
-			
-			goal.x = referenceOrigin.x;
-			goal.y = referenceOrigin.y;
-			
-			thisMaze = [
-				wall(0,
-					0,
-					1,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					4),
-				
-				wall(1,
-					0,
-					0,
-					4),
-				
-				wall(0,
-					4,
-					1,
-					0),
-			];
-			
-			thisMazeDots = [
-				dot(0,
-					1),
-				dot(0,
-					2)
-			];
-			
-			break;
-		}
-		case 2:
-		{
-			referenceOrigin.x = game.center.x - 1 * kScale;
-			referenceOrigin.y = 3 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 1 * kScale;
-			startingLine.y = referenceOrigin.y;
-			
-			goal.x = referenceOrigin.x;
-			goal.y = referenceOrigin.y;
-			
-			thisMaze = [
-				wall(0,
-					0,
-					0,
-					1),
-			
-				wall(0,
-					0,
-					2,
-					0),
-				
-				wall(0,
-					1,
-					2,
-					0),
-				
-				wall(2,
-					0,
-					0,
-					1),
-			];
-			
-			break;
-		}
-		case 3:
-		{
-			referenceOrigin.x = game.center.x - 1 * kScale;
-			referenceOrigin.y = 3 * kScale;
-			
-			startingLine.x = referenceOrigin.x;
-			startingLine.y = referenceOrigin.y;
-			
-			goal.x = referenceOrigin.x + 1 * kScale;
-			goal.y = referenceOrigin.y;
-			
-			thisMaze = [
-				wall(0,
-					0,
-					0,
-					1),
-			
-				wall(0,
-					0,
-					2,
-					0),
-				
-				wall(0,
-					1,
-					2,
-					0),
-				
-				wall(2,
-					0,
-					0,
-					1),
-			];
-			
-			break;
-		}
-		
-		case 4:
-		{
-			referenceOrigin.x = game.center.x - 2 * kScale;
-			referenceOrigin.y = 2.5 * kScale;
-			
-			startingLine.x = referenceOrigin.x;
-			startingLine.y = referenceOrigin.y + 2 * kScale;
-			
-			goal.x = referenceOrigin.x + 3 * kScale;
-			goal.y = referenceOrigin.y + 0 * kScale;
-			
-			thisMazeDots = [
-				dot(0,
-					0),
-				dot(0,
-					1),
-				dot(1,
-					0),
-				dot(2,
-					0)
-			];
-			
-			thisMaze = [
-				wall(0,
-					0,
-					4,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					3),
-				
-				wall(0,
-					3,
-					1,
-					0),
-				
-				wall(1,
-					1,
-					0,
-					2),
-				
-				wall(1,
-					1,
-					3,
-					0),
-				
-				wall(4,
-					0,
-					0,
-					1)
-			];
-			break;
-		}
-		
-		case 5:
-		{
-			referenceOrigin.x = 3.5 * kScale;
-			referenceOrigin.y = 3 * kScale;
-			
-			startingLine.x = referenceOrigin.x;
-			startingLine.y = referenceOrigin.y + 1 * kScale;
-			
-			goal.x = referenceOrigin.x + 3 * kScale;
-			goal.y = referenceOrigin.y - 1 * kScale;
-			
-			thisMaze = [
-				wall(0,
-					1,
-					0,
-					1),
-			
-				wall(0,
-					1,
-					3,
-					0),
-
-				wall(3,
-					-1,
-					1,
-					0),
-
-				wall(3,
-					-1,
-					0,
-					2),
-				
-				wall(3,
-					0,
-					0,
-					1),
-				
-				wall(0,
-					2,
-					4,
-					0),
-				
-				wall(0,
-					2,
-					4,
-					0),
-				
-				wall(4,
-					-1,
-					0,
-					3)
-			];
-			
-			thisMazeDots = [
-				dot(1,
-					1),
-				dot(2,
-					1),
-				dot(3,
-					1),
-				dot(3,
-					0)
-			];
-			break;
-		}
-		case 6:
-		{
-			referenceOrigin.x = game.center.x - 1.5 * kScale;
-			referenceOrigin.y = 2 * kScale;
-			
-			startingLine.x = referenceOrigin.x;
-			startingLine.y = referenceOrigin.y + 2 * kScale;
-			
-			goal.x = referenceOrigin.x + 2 * kScale;
-			goal.y = referenceOrigin.y + 1 * kScale;
-			
-			thisMazeDots = [
-				dot(0,
-					0),
-				dot(0,
-					1),
-				dot(1,
-					0),
-				dot(2,
-					0)
-			];
-			
-			thisMaze = [
-				wall(0,
-					0,
-					3,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					3),
-				
-				wall(0,
-					3,
-					1,
-					0),
-				
-				wall(1,
-					1,
-					0,
-					2),
-				
-				wall(1,
-					1,
-					1,
-					0),
-				
-				wall(2,
-					1,
-					0,
-					1),
-				
-				wall(3,
-					0,
-					0,
-					2),
-				
-				wall(2,
-					2,
-					1,
-					0),
-			];
-			
-			break;
-		}
-		
-		// @todo Move this
-		case 500:
-		{
-			referenceOrigin.x = 3.5 * kScale;
-			referenceOrigin.y = 2 * kScale;
-			
-			startingLine.x = referenceOrigin.x;
-			startingLine.y = referenceOrigin.y + 2 * kScale;
-			
-			goal.x = referenceOrigin.x + 2 * kScale;
-			goal.y = referenceOrigin.y + 1 * kScale;
-			
-			thisMazeDots = [
-				dot(0,
-					0),
-				dot(0,
-					1),
-				dot(1,
-					0),
-				dot(2,
-					0)
-			];
-			
-			thisMaze = [
-				wall(0,
-					0,
-					3,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					3),
-				
-				wall(0,
-					3,
-					1,
-					0),
-				
-				wall(1,
-					1,
-					0,
-					2),
-				
-				wall(1,
-					1,
-					1,
-					0),
-				
-				wall(2,
-					1,
-					0,
-					1),
-				
-				wall(3,
-					0,
-					0,
-					2),
-				
-				wall(2,
-					2,
-					1,
-					0),
-			];
-			
-			break;
-		}
-		
-		case 7:
-		{
-			referenceOrigin.x = game.center.x - 1 * kScale;
-			referenceOrigin.y = 1.5 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 0 * kScale;
-			startingLine.y = referenceOrigin.y + 6 * kScale;
-			
-			goal.x = referenceOrigin.x + 1 * kScale;
-			goal.y = referenceOrigin.y + 0 * kScale;
-			
-			thisMazeDots = [
-				dot(1, 1),
-				dot(1, 2),
-				dot(1, 3),
-				
-				dot(0, 3),
-				dot(0, 4),
-				dot(0, 5)
-			];
-			
-			thisMaze = [
-				wall(1, 0, 0, 3),
-				wall(1, 0, 1, 0),
-				wall(2, 0, 0, 4),
-				wall(1, 4, 1, 0),
-				
-				wall(0, 3, 1, 0),
-				wall(1, 4, 0, 3),
-				wall(0, 7, 1, 0),
-				wall(0, 3, 0, 4)
-			];
-			
-			break;
-		}
-		case 8:
-		{
-			referenceOrigin.x = game.center.x - 2 * kScale;
-			referenceOrigin.y = 2.5 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 0 * kScale;
-			startingLine.y = referenceOrigin.y + 4 * kScale;
-			
-			goal.x = referenceOrigin.x + 3 * kScale;
-			goal.y = referenceOrigin.y + 4 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 5; i++)
-			{
-				for(let j = 0; j < 4; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0, 0, 4, 0),
-				wall(0, 0, 0, 5),
-				wall(0, 5, 4, 0),
-				wall(4, 0, 0, 5),
-				
-				wall(1, 1, 0, 4),
-				wall(2, 0, 0, 4),
-				wall(3, 1, 0, 4),
-			];
-			
-			break;
-		}
-		case 9:
-		{
-			referenceOrigin.x = game.center.x - 3.5 * kScale;
-			referenceOrigin.y = 1.5 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 3 * kScale;
-			startingLine.y = referenceOrigin.y + 3 * kScale;
-			
-			goal.x = referenceOrigin.x + 3 * kScale;
-			goal.y = referenceOrigin.y + 6 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 7; i++)
-			{
-				for(let j = 0; j < 7; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0,
-					0,
-					7,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					7),
-				
-				wall(0,
-					7,
-					7,
-					0),
-				
-				wall(7,
-					0,
-					0,
-					7),
-				
-				wall(1,
-					1,
-					4,
-					0),
-				
-				wall(4,
-					0,
-					0,
-					1),
-				
-				wall(1,
-					2,
-					0,
-					4),
-				
-				wall(1,
-					6,
-					5,
-					0),
-				
-				wall(4,
-					6,
-					0,
-					1),
-				
-				wall(2,
-					2,
-					2,
-					0),
-				
-				wall(7,
-					1,
-					0,
-					1),
-				
-				wall(5,
-					2,
-					0,
-					2),
-				
-				wall(5,
-					2,
-					1,
-					0),
-				
-				wall(5,
-					4,
-					1,
-					0),
-				
-				wall(6,
-					3,
-					0,
-					1),
-				
-				wall(6,
-					1,
-					0,
-					1),
-				
-				wall(2,
-					2,
-					0,
-					3),
-				
-				wall(4,
-					2,
-					0,
-					2),
-				
-				wall(3,
-					3,
-					0,
-					1),
-				
-				wall(3,
-					4,
-					1,
-					0),
-				
-				wall(2,
-					5,
-					5,
-					0)
-			];
-			
-			break;
-		}
-		case 10:
-		{
-			referenceOrigin.x = game.center.x - 4 * kScale;
-			referenceOrigin.y = 1.25 * kScale;
-			
-			// origially, 3, 4
-			startingLine.x = referenceOrigin.x + 4 * kScale;
-			startingLine.y = referenceOrigin.y + 1 * kScale;
-			
-			goal.x = referenceOrigin.x + 7 * kScale;
-			goal.y = referenceOrigin.y + 2 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 8; i++)
-			{
-				for(let j = 0; j < 8; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0,
-					0,
-					8,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					8),
-				
-				wall(0,
-					8,
-					8,
-					0),
-				
-				wall(8,
-					0,
-					0,
-					8),
-				
-				wall(1,
-					1,
-					3,
-					0),
-				
-				wall(5,
-					1,
-					2,
-					0),
-				
-				wall(0,
-					2,
-					3,
-					0),
-				
-				wall(4,
-					2,
-					1,
-					0),
-				
-				wall(6,
-					2,
-					2,
-					0),
-				
-				wall(2,
-					4,
-					1,
-					0),
-				
-				wall(4,
-					4,
-					1,
-					0),
-				
-				wall(6,
-					4,
-					1,
-					0),
-				
-				wall(1,
-					5,
-					2,
-					0),
-				
-				wall(4,
-					5,
-					2,
-					0),
-				
-				wall(1,
-					6,
-					2,
-					0),
-				
-				wall(4,
-					6,
-					2,
-					0),
-				
-				wall(2,
-					7,
-					3,
-					0),
-				
-				wall(6,
-					7,
-					1,
-					0),
-				
-				//
-				
-				wall(3,
-					1,
-					0,
-					1),
-				
-				wall(5,
-					1,
-					0,
-					2),
-				
-				wall(7,
-					1,
-					0,
-					1),
-				
-				wall(2,
-					2,
-					0,
-					2),
-				
-				wall(1,
-					3,
-					0,
-					2),
-				
-				wall(3,
-					3,
-					0,
-					1),
-				
-				wall(4,
-					2,
-					0,
-					2),
-				
-				wall(6,
-					2,
-					0,
-					3),
-				
-				wall(7,
-					4,
-					0,
-					1),
-					
-				wall(7,
-					6,
-					0,
-					1),
-				
-				wall(7,
-					6,
-					1,
-					0),
-				
-				wall(7,
-					3,
-					1,
-					0),
-				
-				wall(3,
-					5,
-					0,
-					1),
-				
-				wall(4,
-					5,
-					0,
-					1),
-				
-				wall(1,
-					6,
-					0,
-					1),
-				
-				wall(3,
-					7,
-					0,
-					1),
-			];
-			
-			break;
-		}
-		case 11:
-		{
-			referenceOrigin.x = game.center.x - 4 * kScale;
-			referenceOrigin.y = 2 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 4 * kScale;
-			startingLine.y = referenceOrigin.y + 4 * kScale;
-			
-			goal.x = referenceOrigin.x + 7 * kScale;
-			goal.y = referenceOrigin.y + 0 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 5; i++)
-			{
-				for(let j = 0; j < 8; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0,
-					0,
-					8,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					5),
-				
-				wall(0,
-					5,
-					8,
-					0),
-				
-				wall(8,
-					0,
-					0,
-					5),
-				
-				wall(1,
-					3,
-					3,
-					0),
-				
-				wall(1,
-					3,
-					3,
-					0),
-				
-				wall(5,
-					3,
-					2,
-					0),
-				
-				wall(0,
-					4,
-					3,
-					0),
-				
-				wall(4,
-					4,
-					1,
-					0),
-				
-				wall(6,
-					4,
-					1,
-					0),
-				
-				wall(1,
-					2,
-					5,
-					0),
-				
-				wall(0,
-					1,
-					1,
-					0),
-				
-				wall(7,
-					1,
-					0,
-					2),
-				
-				wall(6,
-					1,
-					1,
-					0),
-				
-				wall(2,
-					1,
-					2,
-					0),
-				
-				wall(4,
-					1,
-					0,
-					1),
-				
-				wall(5,
-					0,
-					0,
-					0),
-				
-				wall(7,
-					1,
-					1,
-					0),
-				
-				wall(4,
-					1,
-					1,
-					0)
-			];
-			
-			break;
-		}
-		case 12:
-		{
-			referenceOrigin.x = game.center.x - 3 * kScale;
-			referenceOrigin.y = 1.25 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 2 * kScale;
-			startingLine.y = referenceOrigin.y + 7 * kScale;
-			
-			goal.x = referenceOrigin.x + 5 * kScale;
-			goal.y = referenceOrigin.y + 0 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 8; i++)
-			{
-				for(let j = 0; j < 6; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0,
-					0,
-					6,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					8),
-				
-				wall(0,
-					8,
-					6,
-					0),
-				
-				wall(6,
-					0,
-					0,
-					8),
-				
-				wall(1, 1, 2, 0),
-				wall(5, 0, 0, 5),
-				wall(2, 1, 0, 1),
-				wall(1, 2, 1, 0),
-				
-				wall(3, 1, 0, 6),
-				wall(4, 1, 0, 4),
-				
-				wall(1, 7, 1, 0),
-				wall(3, 7, 3, 0),
-				wall(4, 5, 1, 0),
-				
-				wall(1, 2, 0, 3),
-				wall(0, 6, 2, 0),
-				
-				wall(2, 3, 0, 3),
-				
-				wall(4, 6, 2, 0),
-			];
-			break;
-		}
-		case 13:
-		{
-			referenceOrigin.x = game.center.x - 4 * kScale;
-			referenceOrigin.y = 1.25 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 4 * kScale;
-			startingLine.y = referenceOrigin.y + 7 * kScale;
-			
-			goal.x = referenceOrigin.x + 7 * kScale;
-			goal.y = referenceOrigin.y + 1 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 8; i++)
-			{
-				for(let j = 0; j < 8; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0,
-					0,
-					8,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					8),
-				
-				wall(0,
-					8,
-					8,
-					0),
-				
-				wall(8,
-					0,
-					0,
-					8),
-				
-				rect(0, 0, 1, 1),
-				// rect(1, 1, 1, 1),
-				rect(2, 1, 1, 1),
-				
-				rect(3, 0, 2, 1),
-				rect(4, 1, 1, 1),
-				
-				rect(1, 4, 1, 2),
-				// rect(2, 3, 2, 1),
-				rect(3, 3, 2, 1),
-				
-				rect(6, 1, 1, 3),
-				
-				rect(7, 2, 1, 1),
-				// rect(5, 3, 1, 1),
-				rect(5, 4, 1, 1),
-				
-				// rect(4, 4, 1, 1),
-				rect(1, 2, 1, 1),
-					// rect(0, 3, 1, 1),
-				
-				rect(3, 5, 2, 1),
-				
-				rect(6, 5, 1, 1),
-				
-				rect(1, 7, 1, 1),
-				rect(3, 7, 1, 1),
-				rect(5, 7, 1, 1),
-				rect(7, 7, 1, 1),
-			];
-			break;
-		}
-		case 14:
-		{
-			referenceOrigin.x = game.center.x - 4 * kScale;
-			referenceOrigin.y = 1.25 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 4 * kScale;
-			startingLine.y = referenceOrigin.y + 7 * kScale;
-			
-			goal.x = referenceOrigin.x + 7 * kScale;
-			goal.y = referenceOrigin.y + 0 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 8; i++)
-			{
-				for(let j = 0; j < 8; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0,
-					0,
-					8,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					8),
-				
-				wall(0,
-					8,
-					8,
-					0),
-				
-				wall(8,
-					0,
-					0,
-					8),
-			];
-			
-			for(let row = 0; row < 7; row++)
-			{
-				for(let col = row % 2; col < 8; col += 2)
-				{
-					if(col < 7)
-						thisMaze.push(
-							wall(col + 1, row, 1, 0)
-						);
-					
-					thisMaze.push(
-						wall(col + 1, row, 0, 1)
-					);
-				}
-			}
-			break;
-		}
-		
-		case 15:
-		{
-			referenceOrigin.x = game.center.x - 2.5 * kScale;
-			referenceOrigin.y = 2 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 2 * kScale;
-			startingLine.y = referenceOrigin.y + 5 * kScale;
-			
-			goal.x = referenceOrigin.x + 3 * kScale;
-			goal.y = referenceOrigin.y + 0 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 6; i++)
-			{
-				for(let j = 0; j < 5; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0,
-					0,
-					5,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					6),
-				
-				wall(0,
-					6,
-					5,
-					0),
-				
-				wall(5,
-					0,
-					0,
-					6),
-				
-				wall(2, 0, 0, 2),
-				wall(4, 0, 0, 2),
-				wall(3, 1, 1, 0),
-				wall(1, 1, 0, 1),
-				wall(1, 2, 2, 0),
-				wall(3, 2, 0, 1),
-				wall(4, 3, 1, 0),
-				wall(1, 3, 1, 0),
-				wall(0, 4, 1, 0),
-				
-				wall(2, 3, 0, 1),
-				wall(2, 4, 2, 0),
-				
-				wall(1, 4, 0, 1),
-				wall(2, 5, 2, 0),
-				
-				wall(4, 3, 0, 2),
-			];
-			
-			break;
-		}
-		
-		case 16:
-		{
-			referenceOrigin.x = 2.5 * kScale;
-			referenceOrigin.y = 2 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 2 * kScale;
-			startingLine.y = referenceOrigin.y + 5 * kScale;
-			
-			goal.x = referenceOrigin.x + 4 * kScale;
-			goal.y = referenceOrigin.y + 0 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 6; i++)
-			{
-				for(let j = 0; j < 5; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0,
-					0,
-					5,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					6),
-				
-				wall(0,
-					6,
-					5,
-					0),
-				
-				wall(5,
-					0,
-					0,
-					6),
-				
-				wall(2, 0, 0, 1),
-				wall(4, 0, 0, 2),
-				wall(3, 1, 1, 0),
-				wall(1, 1, 0, 1),
-				wall(1, 2, 2, 0),
-				wall(3, 2, 0, 1),
-				wall(3, 3, 2, 0),
-				wall(1, 3, 1, 0),
-				wall(0, 4, 1, 0),
-				
-				wall(2, 3, 0, 1),
-				wall(2, 4, 2, 0),
-				
-				wall(1, 4, 0, 1),
-				wall(2, 5, 2, 0),
-				
-				wall(4, 3, 0, 2),
-			];
-			
-			break;
-		}
-		
-		// @todo Decide whether to keep this
-		case 17000:
-		{
-			referenceOrigin.x = game.center.x - 2.5 * kScale;
-			referenceOrigin.y = 2 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 2 * kScale;
-			startingLine.y = referenceOrigin.y + 5 * kScale;
-			
-			goal.x = referenceOrigin.x + 4 * kScale;
-			goal.y = referenceOrigin.y + 1 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 6; i++)
-			{
-				for(let j = 0; j < 5; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0,
-					0,
-					5,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					6),
-				
-				wall(0,
-					6,
-					5,
-					0),
-				
-				wall(5,
-					0,
-					0,
-					6),
-				
-				wall(2, 0, 0, 2),
-				wall(4, 1, 0, 1),
-				wall(3, 1, 1, 0),
-				wall(1, 1, 0, 1),
-				wall(1, 2, 1, 0),
-				//wall(3, 2, 1, 0),
-				wall(4, 2, 1, 0),
-				wall(1, 3, 2, 0),
-				wall(0, 4, 1, 0),
-				
-				wall(2, 3, 0, 1),
-				wall(2, 4, 2, 0),
-				
-				wall(1, 4, 0, 1),
-				wall(2, 5, 2, 0),
-				
-				wall(4, 3, 0, 1),
-				
-				wall(3, 1, 0, 2),
-				
-				wall(3, 4, 0, 1),
-			];
-			
-			break;
-		}
-		
-		case 17:
-		{
-			referenceOrigin.x = 1.25 * kScale;
-			referenceOrigin.y = 1.5 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 3 * kScale;
-			startingLine.y = referenceOrigin.y + 7 * kScale;
-			
-			goal.x = referenceOrigin.x + 4 * kScale;
-			goal.y = referenceOrigin.y + 0 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 8; i++)
-			{
-				for(let j = 0; j < 8; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0,
-					0,
-					8,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					8),
-				
-				wall(0,
-					8,
-					8,
-					0),
-				
-				wall(8,
-					0,
-					0,
-					8),
-				
-				wall(1, 1, 6, 0),
-				wall(1, 1, 0, 5),
-				wall(7, 1, 0, 6),
-				
-				wall(2, 2, 1, 0),
-				wall(2, 2, 0, 1),
-				
-				wall(5, 3, 2, 0),
-				wall(5, 3, 0, 3),
-				wall(5, 8, 1, 0),
-				wall(6, 4, 0, 1),
-				
-				wall(5, 6, 1, 0),
-				
-				wall(0, 7, 3, 0),
-				wall(2, 4, 0, 3),
-				wall(3, 4, 0, 3),
-				
-				wall(4, 7, 3, 0),
-				
-				wall(6, 0, 0, 1),
-				
-				wall(4, 1, 0, 1),
-				wall(6, 2, 1, 0)
-			];
-			
-			break;
-		}
-		case 18:
-		{
-			referenceOrigin.x = 1.25 * kScale;
-			referenceOrigin.y = 1.5 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 3 * kScale;
-			startingLine.y = referenceOrigin.y + 4 * kScale;
-			
-			goal.x = referenceOrigin.x + 7 * kScale;
-			goal.y = referenceOrigin.y + 0 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 8; i++)
-			{
-				for(let j = 0; j < 8; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0,
-					0,
-					8,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					8),
-				
-				wall(0,
-					8,
-					8,
-					0),
-				
-				wall(8,
-					0,
-					0,
-					8),
-				
-				wall(1, 1, 6, 0),
-				wall(1, 1, 0, 5),
-				wall(7, 1, 0, 6),
-				
-				wall(2, 2, 1, 0),
-				wall(2, 2, 0, 1),
-				
-				wall(4, 2, 2, 0),
-				wall(4, 2, 0, 2),
-				wall(5, 3, 2, 0),
-				wall(5, 3, 0, 1),
-				
-				wall(5, 5, 0, 1),
-				wall(4, 6, 0, 2),
-				
-				wall(3, 5, 2, 0),
-				
-				wall(5, 8, 1, 0),
-				wall(6, 4, 0, 1),
-				
-				wall(5, 6, 1, 0),
-				
-				wall(0, 7, 3, 0),
-				wall(2, 4, 0, 3),
-				wall(3, 4, 0, 3),
-				
-				wall(4, 7, 3, 0),
-			];
-			
-			break;
-		}
-		case 19:
-		{
-			referenceOrigin.x = game.center.x - 4 * kScale;
-			referenceOrigin.y = 2.25 * kScale;
-			
-			startingLine.x = referenceOrigin.x;
-			startingLine.y = referenceOrigin.y + 6 * kScale;
-			
-			goal.x = referenceOrigin.x;
-			goal.y = referenceOrigin.y;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 7; i++)
-			{
-				for(let j = 0; j < 8; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0,
-					0,
-					8,
-					0),
-				
-				wall(0,
-					0,
-					0,
-					7),
-				
-				wall(8,
-					0,
-					0,
-					7),
-				
-				wall(0,
-					7,
-					8,
-					0),
-				
-				wall(1,
-					0,
-					0,
-					3),
-				
-				wall(1,
-					4,
-					0,
-					1),
-				
-				wall(1,
-					2,
-					1,
-					0),
-				
-				wall(2,
-					1,
-					0,
-					1),
-				
-				wall(2,
-					1,
-					4,
-					0),
-				
-				wall(1,
-					2,
-					1,
-					0),
-				
-				wall(1,
-					6,
-					6,
-					0),
-				
-				wall(0,
-					5,
-					2,
-					0),
-				
-				wall(6,
-					2,
-					1,
-					0),
-				
-				wall(7,
-					2,
-					0,
-					3),
-				
-				wall(6,
-					1,
-					0,
-					4),
-				
-				wall(5,
-					2,
-					0,
-					4),
-				
-				wall(4,
-					2,
-					0,
-					3),
-				
-				wall(3,
-					2,
-					0,
-					3),
-				
-				wall(2,
-					3,
-					0,
-					2),
-				
-				wall(2,
-					3,
-					1,
-					0),
-				
-				wall(3,
-					2,
-					2,
-					0),
-				
-				wall(7,
-					0,
-					0,
-					1)
-			];
-			
-			break;
-		}
-		case 20:
-		{
-			referenceOrigin.x = game.center.x - 3 * kScale;
-			referenceOrigin.y = .25 * kScale;
-			
-			startingLine.x = referenceOrigin.x;
-			startingLine.y = referenceOrigin.y + 1 * kScale;
-			
-			goal.x = referenceOrigin.x + 5 * kScale;
-			goal.y = referenceOrigin.y + 1 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 10; i++)
-			{
-				for(let j = 0; j < 6; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0,
-					0,
-					6,
-					0),
-				wall(0,
-					0,
-					0,
-					10),
-				wall(6,
-					0,
-					0,
-					10),
-				wall(0,
-					10,
-					6,
-					0),
-				wall(0,
-					1,
-					1,
-					0),
-				
-				wall(1,
-					1,
-					0,
-					3),
-				
-				wall(1,
-					5,
-					0,
-					1),
-				
-				wall(1,
-					6,
-					2,
-					0),
-				
-				wall(2,
-					5,
-					1,
-					0),
-				
-				wall(2,
-					0,
-					0,
-					5),
-				
-				wall(3,
-					1,
-					0,
-					1),
-				
-				wall(2,
-					2,
-					2,
-					0),
-				
-				wall(4,
-					2,
-					0,
-					1),
-				
-				wall(3,
-					3,
-					2,
-					0),
-				
-				wall(4,
-					1,
-					1,
-					0),
-				
-				wall(5,
-					1,
-					0,
-					1),
-				
-				wall(5,
-					2,
-					1,
-					0),
-				
-				wall(5,
-					3,
-					0,
-					4),
-				
-				wall(5,
-					8,
-					0,
-					1),
-				
-				wall(1,
-					9,
-					4,
-					0),
-				
-				wall(0,
-					8,
-					1,
-					0),
-				
-				wall(3,
-					4,
-					1,
-					0),
-				
-				wall(4,
-					4,
-					0,
-					2),
-				
-				wall(4,
-					7,
-					0,
-					1),
-				
-				wall(1,
-					7,
-					1,
-					0),
-				
-				wall(3,
-					7,
-					1,
-					0),
-				
-				wall(2,
-					7,
-					0,
-					1),
-				
-				wall(2,
-					8,
-					1,
-					0)
-			];
-			
-			break;
-		}
-		default:
-		{
-			if(!gameWon)
-			{
-				gameWon = true;
-				
-				game.alert(`You win! Great
-					job moving the robotic
-					vehicle through all
-					the mazes. Maybe you
-					will be a programmer???`);
-				return;
-			}
-		
-			referenceOrigin.x = 1.25 * kScale;
-			referenceOrigin.y = 1.5 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 4 * kScale;
-			startingLine.y = referenceOrigin.y + 7 * kScale;
-			
-			goal.x = referenceOrigin.x + 7 * kScale;
-			goal.y = referenceOrigin.y + 0 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 8; i++)
-			{
-				for(let j = 0; j < 8; j++)
-				{
-					thisMazeDots.push(
-						dot(j,
-						i)
-					);
-				}
-			}
-			
-			thisMaze = [
-				wall(0, 0, 8, 0),
-				wall(0, 0, 0, 8),
-				wall(0, 8, 8, 0),
-				wall(8, 0, 0, 8),
-			];
-			
-			break;
-		}
-	}
-	
-	player.x = startingLine.x + .2 * kScale;
-	player.y = startingLine.y + .2 * kScale;
-	playerStart = new CMPoint(player.x, player.y);
-	
-	
-	game.addSprites(
-		thisMazeDots
-	);
-	
-	game.addSprites(
-		thisMaze
-	);
-}
-
-/**
  * Adds a move to the stack
  * and updates the visual
  * text of stack moves.
- * @param {boolean} [clearFirst=false] - Whether to reset the whole stack
+ * @param {boolean} fromBtn - If a simple move (from main button)
  */
-function addMove(move, clearFirst=false)
+function addMove(move, fromBtn)
 {
-	if(clearFirst)
-		storedMoves = [];
-
 	storedMoves.push(move);
+	
+	if(fromBtn)
+	{
+		movesForBlackScreen.push(move);
+		
+		if(typeof move === "number")
+			movesForHeader.push(kDots);
+		else
+		{
+			if(move === "left")
+				movesForHeader.push("turning left");
+			else
+				movesForHeader.push("turning right");
+		}
+	}
+	
 	printMovesToScreen();
 }
 
@@ -3299,31 +1657,60 @@ function addMove(move, clearFirst=false)
  */
 function printMovesToScreen()
 {	
-	let printableMoves = storedMoves.map(function(thatItem) {
+	let printableMoves = movesForBlackScreen.map(function(thatItem) {
 		if(typeof thatItem === "number")
 		{
-			return "wait(" + thatItem + ")";
+			return "wait(<span class='number'>" + thatItem + "</span>)";
 		}
 		else
-		if(thatItem === "start")
+		if(
+			(thatItem.includes("left") || thatItem.includes("right"))
+			&&
+			!(thatItem.startsWith("left") ||
+			thatItem.startsWith("right"))
+		)
 		{
-			return "start(<span class='font-size: smallest;'> </span>)";
+			return thatItem;
 		}
 		else
-		if(thatItem === "left")
 		{
-			return "turn_left(<span class='font-size: smallest;'> </span>)";
-		}
-		else
-		if(thatItem === "right")
-		{
-			return "turn_right(<span class='font-size: smallest;'> </span>)";
+			switch(thatItem)
+			{
+				case "start":
+				{
+					return "start(<span class='font-size: smallest;'> </span>)";
+				}
+				case "left":
+				{
+					return "turn_left(<span class='font-size: smallest;'> </span>)";
+				}
+				case "right":
+				{
+					return "turn_right(<span class='font-size: smallest;'> </span>)";
+				}
+				
+				default:
+				{
+					return thatItem;
+				}
+			}
 		}
 	});
 	
-	$id("movesDisplay").innerHTML = "<span class='bracket'>[</span>" +
-		printableMoves.join("<span class='comma'>,</span> ") +
-		"<span class='bracket'>]</span>";
+	if(verticalTextMode)
+	{
+		printableMoves = printableMoves.map(moveText => "&nbsp;&nbsp;&nbsp;&nbsp;" + moveText);
+	
+		$id("movesDisplay").innerHTML = "<span class='bracket'>[</span><br>" +
+			printableMoves.join("<span class='comma'>,</span><br>") +
+			"<br><span class='bracket'>]</span>";
+	}
+	else
+	{	
+		$id("movesDisplay").innerHTML = "<span class='bracket'>[</span>" +
+			printableMoves.join("<span class='comma'>,</span> ") +
+			"<span class='bracket'>]</span>";
+	}
 	
 	if(mazeIndex < 2)
 	{
@@ -3333,24 +1720,170 @@ function printMovesToScreen()
 		<span class="bracket">[</span>start()<span class="bracket">]</span>
 		`;
 	}
-	
-	/*
-	$id("movesDisplay").value = "[" +
-		printableMoves.join(", ") +
-		"]";
-	*/
-	
-	/*
-	let str = `start(),
-	turn(<span class='str'>"left"</span>)<span class='comma'>,</span>
-	turn(<span class='str'>"right"</span>)<span class='comma'>,</span>
-	wait(<span class='num'>3</span>)`;
-	
-	$id("movesDisplay").innerHTML = "<span class='bracket'>[</span>" +
-		str +
-		"<span class='bracket'>]</span>";
-	*/
 }
+
+/**
+ * Defines the underlying steps of
+ * each more complex function.
+ * @param {string} arg1 - The function's argument
+ */
+function buildFunc(funcName, arg1)
+{
+	switch(funcName)
+	{
+		case "turn_around":
+		{
+			if(arg1 === true)
+			{
+				addMove("right");
+				addMove("right");
+			}
+			else
+			{
+				addMove("left");
+				addMove("left");
+			}
+			
+			addSimplifiedMove("turn_around", 2);
+			
+			movesForHeader.push("turning around");
+			movesForHeader.push("turning around");
+			break;
+		}
+		
+		case "zigzag":
+		{
+			addMove(1);
+			
+			if(arg1 === "left")
+			{
+				addMove("left");
+				addMove(1);
+				addMove("right");
+			}
+			else
+			if(arg1 === "right")
+			{
+				addMove("right");
+				addMove(1);
+				addMove("left");
+			}
+			
+			addMove(1);
+			
+			addSimplifiedMove("zigzag", 5, arg1);
+			
+			movesForHeader.push("zigzagging");
+			movesForHeader.push("zigzagging");
+			movesForHeader.push("zigzagging");
+			movesForHeader.push("zigzagging");
+			movesForHeader.push("zigzagging");
+			break;
+		}
+		
+		case "turn_corner":
+		{
+			addMove(1);
+			
+			if(arg1 === "left")
+			{
+				addMove("left");
+			}
+			else
+			if(arg1 === "right")
+			{
+				addMove("right");
+			}
+			
+			addMove(1);
+			
+			addSimplifiedMove("turn_corner", 3, arg1);
+			
+			movesForHeader.push("turning corner");
+			movesForHeader.push("turning corner");
+			movesForHeader.push("turning corner");
+			break;
+		}
+		
+		case "go_around":
+		{
+			addMove(1);
+			if(arg1 === "left")
+			{
+				addMove("left");
+				addMove(1);
+				addMove("left");
+			}
+			else
+			if(arg1 === "right")
+			{
+				addMove("right");
+				addMove(1);
+				addMove("right");
+			}
+			
+			addMove(1);
+			
+			addSimplifiedMove("go_around", 5, arg1);
+			
+			movesForHeader.push("going around");
+			movesForHeader.push("going around");
+			movesForHeader.push("going around");
+			movesForHeader.push("going around");
+			movesForHeader.push("going around");
+			break;
+		}
+	}
+}
+
+/**
+ * Adds a function name to the moves
+ * list that is to be displayed.
+ * @param {number} timesteps - The total number of primitive moves represented
+ * @param {string} arg - An argument if used in the function
+ */
+function addSimplifiedMove(move, timesteps=1, arg="")
+{
+	if(arg === "")
+		movesForBlackScreen.push(move + '()');
+	else
+		movesForBlackScreen.push(move + '(<span class=\"cm-cs-var\">"' + arg + '"</span>)');
+
+	printMovesToScreen();
+}
+
+/** Resets and rewrites move list */
+function clearMoves()
+{
+	storedMoves = ["start"];
+	movesForBlackScreen = ["start"];
+	movesForHeader = ["start"];
+	printMovesToScreen();
+}
+
+/**
+ * Used for clearing all commands.
+ * Replaced with the "undo" button.
+ * @deprecated
+ */
+function deleteMoves()
+{
+	clearMoves();
+	missionStatus = "In Progress";
+	currentAction = "";
+	currentHeader = "";
+	navRunning = false;
+	
+	player.x = playerStart.x;
+	player.y = playerStart.y;
+	direction = 0;
+	
+	successOrFailedTime = 0;
+	moveIndex = 0;
+	
+	$id("stepInput").value = 1;
+}
+
 </script>
 </body>
 </html>
