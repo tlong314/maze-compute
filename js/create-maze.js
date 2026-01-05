@@ -1,15 +1,107 @@
 /**
- * Bring up a new maze.
- * @param {number} mazeNum - An index for the maze
+ * Brings up a new maze. Can be
+ * called with the index in the
+ * order of mazes, or by calling
+ * for a specific maze by name
+ * (e.g., for testing).
+ * @param {number|string} mazeId - A maze index or name reference
  */
-function createMaze(mazeNum)
+function createMaze(mazeId)
 {
 	resetValues();
 	
-	switch(mazeNum)
+	const mazeNames = [
+		"one up",
+		"multiple up",
+		"one left",
+		"one right",	
+		"gun right", // v<
+		
+		"gun right up", // v<
+		"hook right", // v<
+		"side z", // v<
+		
+		"N", // mirror
+		
+		// seems like a big jump...
+		"platforms",
+		
+		"hollow walls",
+		"small bends 1",
+		"big middle 1", // v-move outer wall...
+		"long to corner", // v- move bottom wall to top
+		
+		"all numbers", // v- mirror
+		
+		// Awarded all functions
+		
+		// tutorials
+		"all turn around", // v-taller/shorter
+		"all corner", // v-mirror
+		"all go around", // v-mirror
+		"all zigzag", // v-mirror
+		
+		// free-for-all
+		"small bends 2", // put wall at h0,2, remove v4,3,move5,3 down (see 2.2)
+		// "small bends 2.2",
+		
+		"curl out", // move bottom line to other side of goal
+		
+		"m 2", // mirror (move goal and start)
+		
+		"squiggles", // move goal?
+		
+		"combo 1", // turn sideways
+		
+		"around left", // tedious? move goal down one to the left one
+		
+		"M", // mirror (switch start and goal)
+		
+		"bull 3", // move goal and start
+		
+		"up down small", // mirror?
+		"stairs", // move goal one to the left
+		
+		"fingers", // move bottom finger line right one
+		
+		"small bends 3", // make this variation for 1?
+		
+		"first custom", // move goal? maybe open wall at dip
+		"too tall", // move horizontal block on third column to far right
+		
+		"bull", // make bull 2 = bull 1.2, put bull 3 earlier
+		// "bull 2",
+		
+		"all complex once",
+		
+		"all once"
+	];
+	
+	let mazeName;
+	if(typeof mazeId === "string")
+		mazeName = mazeId;
+	else
+		mazeName = mazeNames[mazeId];
+	
+	console.log("Maze name: " + mazeName);
+	
+	// last maze has no goal (you escape!)
+	if(mazeName === "all once")
+		hiddenGoal = true;
+	else
+		hiddenGoal = false;
+	
+	switch(mazeId)
 	{
 		case 0:
 		{
+			// Restarting from won game
+			if(document.body.classList.contains("game-won")
+			)
+			{
+				document.body.classList.remove("game-won");
+			}
+			
 			$id("runMazeBtn").classList.add("blue-highlight");
 			break;
 		}
@@ -63,15 +155,21 @@ function createMaze(mazeNum)
 			$id("addMoveSpan").classList.add("hidden");
 			break;
 		}
-		case 6:
+		case 15:
 		{
-			// @todo Decide real number for this and next case
+			// 10 mazes after tutorial...
+			$id("fBtn").classList.add("blue-highlight");
+			
+			$id("fBtn").classList.add("blue-highlight-long");		
+			
 			$id("fBtn").classList.remove("hidden");
 			break;
 		}
-		case 7:
+		case 16:
 		{
 			$id("fBtn").classList.remove("blue-highlight");
+			
+			$id("fBtn").classList.remove("blue-highlight-long");
 			break;
 		}
 	}
@@ -82,35 +180,6 @@ function createMaze(mazeNum)
 	thisMaze = [];
 	thisMazeDots = [];
 	
-	const mazeNames = [		
-		"one up",
-		"multiple up",
-		"one left",
-		"one right",
-		"gun right",
-		"gun right up",
-		"hook right",
-		"side z",
-		"M",
-		"curl out",
-		"squiggles",
-		"platforms",
-		"around left",
-		"hollow walls",
-		"stairs",
-		"small bends 1",
-		"small bends 2",
-		// "small bends 3",
-		"big middle 1",
-		"long to corner",
-		"fingers",
-		"too tall",
-		
-		"up down small",
-		"first custom"
-	];
-	
-	let mazeName = mazeNames[mazeNum];
 	switch(mazeName)
 	{
 		// For testing/designing. Not a real maze.
@@ -120,10 +189,633 @@ function createMaze(mazeNum)
 			break;
 		}
 		
-		case "first custom":
+		case "all once":
 		{
 			referenceOrigin.x = game.center.x - .5 * 8 * kScale;
 			referenceOrigin.y = (.5 * 288) - .5 * 8 * kScale;
+			
+			startingLine.x = referenceOrigin.x + 6 * kScale;
+			startingLine.y = referenceOrigin.y + 1 * kScale;
+			
+			goal.x = referenceOrigin.x + 1 * kScale;
+			
+			// outside of maze!
+			goal.y = referenceOrigin.y + 8 * kScale;
+			
+			thisMaze = [
+				wall(0, 0, 8, 0),
+				wall(0, 0, 0, 8),
+				wall(8, 0, 0, 8),
+				wall(0, 8, 1, 0),
+				wall(2, 8, 6, 0),
+				wall(7, 1, 1, 0),
+				wall(5, 1, 1, 0),
+				wall(4, 1, 1, 0),
+				wall(3, 1, 1, 0),
+				wall(0, 1, 1, 0),
+				wall(1, 1, 1, 0),
+				wall(1, 2, 1, 0),
+				wall(2, 2, 1, 0),
+				wall(3, 2, 1, 0),
+				wall(4, 2, 1, 0),
+				wall(5, 2, 1, 0),
+				wall(6, 3, 1, 0),
+				wall(1, 4, 1, 0),
+				wall(2, 4, 1, 0),
+				wall(1, 3, 1, 0),
+				wall(2, 6, 1, 0),
+				wall(2, 5, 1, 0),
+				wall(3, 5, 1, 0),
+				wall(4, 5, 1, 0),
+				wall(4, 6, 1, 0),
+				wall(3, 7, 1, 0),
+				wall(1, 7, 1, 0),
+				wall(5, 7, 1, 0),
+				wall(7, 7, 1, 0),
+				wall(6, 6, 1, 0),
+				wall(6, 5, 1, 0),
+				wall(0, 3, 1, 0),
+				wall(7, 1, 0, 1),
+				wall(3, 1, 0, 1),
+				wall(1, 2, 0, 1),
+				wall(3, 2, 0, 1),
+				wall(5, 2, 0, 1),
+				wall(5, 3, 0, 1),
+				wall(4, 3, 0, 1),
+				wall(4, 4, 0, 1),
+				wall(6, 3, 0, 1),
+				wall(7, 4, 0, 1),
+				wall(6, 6, 0, 1),
+				wall(5, 7, 0, 1),
+				wall(1, 7, 0, 1),
+				wall(1, 5, 0, 1),
+				wall(2, 5, 0, 1),
+				wall(2, 3, 0, 1),
+				wall(5, 5, 0, 1),
+				wall(4, 6, 0, 1),
+				wall(3, 7, 0, 1),
+				wall(1, 6, 0, 1),
+			];
+
+			for(let i = 0; i < 8; i++)
+			{
+				for(let j = 0; j < 8; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
+			}
+			break;
+		}
+		
+		case "all numbers":
+		{
+			referenceOrigin.x = game.center.x - .5 * 9 * kScale;
+			referenceOrigin.y = 288 - 8 * kScale - 8;
+			
+			startingLine.x = referenceOrigin.x + 4 * kScale;
+			startingLine.y = referenceOrigin.y + 3 * kScale;
+			
+			goal.x = referenceOrigin.x + 8 * kScale;
+			goal.y = referenceOrigin.y + 0 * kScale;
+			
+			thisMaze = [
+				wall(0, 0, 9, 0),
+				wall(0, 0, 0, 8),
+				wall(9, 0, 0, 8),
+				wall(0, 8, 9, 0),
+				wall(1, 1, 1, 0),
+				wall(2, 1, 1, 0),
+				wall(4, 1, 1, 0),
+				wall(3, 1, 1, 0),
+				wall(7, 7, 1, 0),
+				wall(6, 7, 1, 0),
+				wall(5, 7, 1, 0),
+				wall(4, 7, 1, 0),
+				wall(1, 7, 1, 0),
+				wall(2, 7, 1, 0),
+				wall(1, 6, 1, 0),
+				wall(2, 6, 1, 0),
+				wall(3, 6, 1, 0),
+				wall(2, 2, 1, 0),
+				wall(3, 3, 1, 0),
+				wall(4, 4, 1, 0),
+				wall(5, 5, 1, 0),
+				wall(4, 5, 1, 0),
+				wall(3, 5, 1, 0),
+				wall(5, 1, 1, 0),
+				wall(5, 6, 1, 0),
+				wall(6, 6, 1, 0),
+				wall(4, 2, 1, 0),
+				wall(3, 2, 1, 0),
+				wall(1, 4, 1, 0),
+				wall(8, 0, 0, 1),
+				wall(7, 0, 0, 1),
+				wall(8, 1, 0, 1),
+				wall(8, 2, 0, 1),
+				wall(8, 3, 0, 1),
+				wall(8, 4, 0, 1),
+				wall(8, 5, 0, 1),
+				wall(8, 6, 0, 1),
+				wall(7, 1, 0, 1),
+				wall(7, 2, 0, 1),
+				wall(7, 3, 0, 1),
+				wall(7, 4, 0, 1),
+				wall(7, 5, 0, 1),
+				wall(1, 6, 0, 1),
+				wall(1, 5, 0, 1),
+				wall(1, 4, 0, 1),
+				wall(1, 3, 0, 1),
+				wall(1, 2, 0, 1),
+				wall(3, 4, 0, 1),
+				wall(3, 3, 0, 1),
+				wall(4, 3, 0, 1),
+				wall(6, 1, 0, 1),
+				wall(6, 2, 0, 1),
+				wall(6, 3, 0, 1),
+				wall(5, 3, 0, 1),
+				wall(6, 4, 0, 1),
+				wall(2, 5, 0, 1),
+				wall(2, 2, 0, 1),
+				wall(2, 3, 0, 1),
+				wall(4, 6, 0, 1),
+				wall(4, 1, 0, 1),
+			];
+
+			for(let i = 0; i < 8; i++)
+			{
+				for(let j = 0; j < 9; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
+			}
+			
+			break;
+		}
+		
+		case "bull":
+		{
+						
+			referenceOrigin.x = game.center.x - .5 * 6 * kScale;
+			referenceOrigin.y = (.5 * 288) - .5 * 6 * kScale;
+			
+			startingLine.x = referenceOrigin.x + 0 * kScale;
+			startingLine.y = referenceOrigin.y + 0 * kScale;
+			
+			goal.x = referenceOrigin.x + 5 * kScale;
+			goal.y = referenceOrigin.y + 0 * kScale;
+			
+			thisMaze = [
+				wall(0, 0, 6, 0),
+				wall(0, 0, 0, 6),
+				wall(6, 0, 0, 6),
+				wall(0, 6, 6, 0),
+				wall(2, 1, 1, 0),
+				wall(0, 2, 1, 0),
+				wall(2, 3, 1, 0),
+				wall(3, 3, 1, 0),
+				wall(4, 1, 1, 0),
+				wall(0, 5, 1, 0),
+				wall(1, 5, 1, 0),
+				wall(1, 4, 1, 0),
+				wall(5, 3, 1, 0),
+				wall(4, 4, 1, 0),
+				wall(1, 0, 0, 1),
+				wall(1, 2, 0, 1),
+				wall(5, 0, 0, 1),
+				wall(4, 1, 0, 1),
+				wall(4, 2, 0, 1),
+				wall(2, 1, 0, 1),
+				wall(2, 2, 0, 1),
+				wall(2, 4, 0, 1),
+				wall(4, 4, 0, 1),
+				wall(4, 5, 0, 1),
+				wall(5, 4, 0, 1),
+				wall(3, 3, 0, 1),
+				wall(3, 4, 0, 1),
+				wall(5, 2, 0, 1),
+				wall(3, 1, 0, 1),
+			];
+
+			for(let i = 0; i < 6; i++)
+			{
+				for(let j = 0; j < 6; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
+			}
+			
+			break;
+		}
+		
+		case "bull 2":
+		{
+			referenceOrigin.x = game.center.x - .5 * 6 * kScale;
+			referenceOrigin.y = (.5 * 288) - .5 * 6 * kScale;
+			
+			startingLine.x = referenceOrigin.x + 0 * kScale;
+			startingLine.y = referenceOrigin.y + 0 * kScale;
+			
+			goal.x = referenceOrigin.x + 5 * kScale;
+			goal.y = referenceOrigin.y + 0 * kScale;
+			
+			thisMaze = [
+				wall(0, 0, 6, 0),
+				wall(0, 0, 0, 6),
+				wall(6, 0, 0, 6),
+				wall(0, 6, 6, 0),
+				wall(2, 1, 1, 0),
+				wall(0, 2, 1, 0),
+				wall(2, 3, 1, 0),
+				wall(3, 3, 1, 0),
+				wall(4, 1, 1, 0),
+				wall(0, 5, 1, 0),
+				wall(1, 5, 1, 0),
+				wall(1, 4, 1, 0),
+				wall(5, 3, 1, 0),
+				wall(1, 0, 0, 1),
+				wall(1, 2, 0, 1),
+				wall(5, 0, 0, 1),
+				wall(4, 1, 0, 1),
+				wall(4, 2, 0, 1),
+				wall(2, 1, 0, 1),
+				wall(2, 2, 0, 1),
+				wall(2, 4, 0, 1),
+				wall(4, 4, 0, 1),
+				wall(4, 5, 0, 1),
+				wall(5, 4, 0, 1),
+				wall(3, 3, 0, 1),
+				wall(3, 4, 0, 1),
+				wall(5, 2, 0, 1),
+				wall(3, 1, 0, 1),
+			];
+
+			for(let i = 0; i < 6; i++)
+			{
+				for(let j = 0; j < 6; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
+			}
+			
+			break;
+		}
+		
+		case "bull 3":
+		{
+			referenceOrigin.x = game.center.x - .5 * 6 * kScale;
+			referenceOrigin.y = (.5 * 288) - .5 * 6 * kScale;
+			
+			startingLine.x = referenceOrigin.x + 0 * kScale;
+			startingLine.y = referenceOrigin.y + 0 * kScale;
+			
+			goal.x = referenceOrigin.x + 5 * kScale;
+			goal.y = referenceOrigin.y + 0 * kScale;
+			
+			thisMaze = [
+				wall(0, 0, 6, 0),
+				wall(0, 0, 0, 6),
+				wall(6, 0, 0, 6),
+				wall(0, 6, 6, 0),
+				wall(2, 3, 1, 0),
+				wall(3, 3, 1, 0),
+				wall(0, 5, 1, 0),
+				wall(1, 5, 1, 0),
+				wall(1, 4, 1, 0),
+				wall(1, 0, 0, 1),
+				wall(1, 2, 0, 1),
+				wall(5, 0, 0, 1),
+				wall(4, 1, 0, 1),
+				wall(4, 2, 0, 1),
+				wall(2, 1, 0, 1),
+				wall(2, 2, 0, 1),
+				wall(4, 4, 0, 1),
+				wall(4, 5, 0, 1),
+				wall(5, 4, 0, 1),
+				wall(3, 3, 0, 1),
+				wall(3, 4, 0, 1),
+				wall(5, 2, 0, 1),
+				wall(3, 1, 0, 1),
+				wall(4, 0, 0, 1),
+			];
+
+			for(let i = 0; i < 6; i++)
+			{
+				for(let j = 0; j < 6; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
+			}
+			
+			break;
+		}
+		
+		case "all complex once":
+		{
+			referenceOrigin.x = game.center.x - .5 * 5 * kScale;
+			referenceOrigin.y = (.5 * 288) - .5 * 6 * kScale;
+			
+			startingLine.x = referenceOrigin.x + 3 * kScale;
+			startingLine.y = referenceOrigin.y + 4 * kScale;
+			
+			goal.x = referenceOrigin.x + 2 * kScale;
+			goal.y = referenceOrigin.y + 1 * kScale;
+			
+			thisMaze = [
+				wall(0, 0, 5, 0),
+				wall(0, 0, 0, 6),
+				wall(5, 0, 0, 6),
+				wall(0, 6, 5, 0),
+				wall(0, 5, 1, 0),
+				wall(1, 4, 1, 0),
+				wall(2, 5, 1, 0),
+				wall(2, 2, 1, 0),
+				wall(4, 1, 1, 0),
+				wall(3, 3, 1, 0),
+				wall(3, 4, 1, 0),
+				wall(2, 5, 0, 1),
+				wall(3, 4, 0, 1),
+				wall(3, 0, 0, 1),
+				wall(3, 1, 0, 1),
+				wall(2, 1, 0, 1),
+				wall(4, 2, 0, 1),
+				wall(4, 1, 0, 1),
+				wall(1, 0, 0, 1),
+				wall(1, 1, 0, 1),
+				wall(1, 3, 0, 1),
+				wall(2, 2, 0, 1),
+				wall(2, 3, 0, 1),
+				wall(4, 4, 0, 1),
+			];
+
+			for(let i = 0; i < 6; i++)
+			{
+				for(let j = 0; j < 5; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
+			}
+			
+			break;
+		}
+		
+		case "m 2":
+		{
+			referenceOrigin.x = game.center.x - .5 * 4 * kScale;
+			referenceOrigin.y = (.5 * 288) - .5 * 3 * kScale;
+			
+			startingLine.x = referenceOrigin.x + 0 * kScale;
+			startingLine.y = referenceOrigin.y + 1 * kScale;
+			
+			goal.x = referenceOrigin.x + 3 * kScale;
+			goal.y = referenceOrigin.y + 1 * kScale;
+			
+			thisMaze = [
+				wall(0, 0, 4, 0),
+				wall(0, 0, 0, 3),
+				wall(4, 0, 0, 3),
+				wall(0, 3, 4, 0),
+				wall(0, 2, 1, 0),
+				wall(3, 2, 1, 0),
+				wall(2, 1, 0, 1),
+				wall(2, 0, 0, 1),
+				wall(1, 1, 0, 1),
+				wall(3, 1, 0, 1),
+			];
+
+			for(let i = 0; i < 3; i++)
+			{
+				for(let j = 0; j < 4; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
+			}
+			
+			break;
+		}
+		
+		case "all turn around":
+		{
+			referenceOrigin.x = game.center.x - .5 * 1 * kScale;
+			referenceOrigin.y = (.5 * 288) - .5 * 5 * kScale;
+			
+			startingLine.x = referenceOrigin.x + 0 * kScale;
+			startingLine.y = referenceOrigin.y + 0 * kScale;
+			
+			goal.x = referenceOrigin.x + 0 * kScale;
+			goal.y = referenceOrigin.y + 4 * kScale;
+			
+			thisMaze = [
+				wall(0, 0, 1, 0),
+				wall(0, 0, 0, 5),
+				wall(1, 0, 0, 5),
+				wall(0, 5, 1, 0),
+			];
+
+			for(let i = 0; i < 5; i++)
+			{
+				for(let j = 0; j < 1; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
+			}
+			
+			break;
+		}
+		
+		case "all corner":
+		{
+			referenceOrigin.x = game.center.x - .5 * 5 * kScale;
+			referenceOrigin.y = (.5 * 288) - .5 * 5 * kScale;
+			
+			startingLine.x = referenceOrigin.x + 3 * kScale;
+			startingLine.y = referenceOrigin.y + 4 * kScale;
+			
+			goal.x = referenceOrigin.x + 3 * kScale;
+			goal.y = referenceOrigin.y + 2 * kScale;
+			
+			thisMaze = [
+				wall(0, 0, 5, 0),
+				wall(0, 0, 0, 5),
+				wall(5, 0, 0, 5),
+				wall(0, 5, 5, 0),
+				wall(3, 1, 1, 0),
+				wall(2, 1, 1, 0),
+				wall(1, 1, 1, 0),
+				wall(0, 2, 1, 0),
+				wall(2, 3, 1, 0),
+				wall(3, 3, 1, 0),
+				wall(4, 4, 1, 0),
+				wall(2, 4, 1, 0),
+				wall(3, 4, 0, 1),
+				wall(1, 3, 0, 1),
+				wall(1, 2, 0, 1),
+				wall(2, 2, 0, 1),
+				wall(3, 2, 0, 1),
+				wall(4, 2, 0, 1),
+				wall(4, 1, 0, 1),
+				wall(2, 0, 0, 1),
+			];
+
+			for(let i = 0; i < 5; i++)
+			{
+				for(let j = 0; j < 5; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
+			}
+			
+			break;
+		}
+		
+		case "all zigzag":
+		{
+			referenceOrigin.x = game.center.x - .5 * 5 * kScale;
+			referenceOrigin.y = (.5 * 288) - .5 * 7 * kScale;
+			
+			startingLine.x = referenceOrigin.x + 2 * kScale;
+			startingLine.y = referenceOrigin.y + 6 * kScale;
+			
+			goal.x = referenceOrigin.x + 1 * kScale;
+			goal.y = referenceOrigin.y + 0 * kScale;
+			
+			thisMaze = [
+				wall(0, 0, 5, 0),
+				wall(0, 0, 0, 7),
+				wall(5, 0, 0, 7),
+				wall(0, 7, 5, 0),
+				wall(0, 5, 1, 0),
+				wall(0, 3, 1, 0),
+				wall(1, 2, 1, 0),
+				wall(2, 1, 1, 0),
+				wall(4, 1, 1, 0),
+				wall(3, 3, 1, 0),
+				wall(2, 4, 1, 0),
+				wall(2, 5, 1, 0),
+				wall(3, 6, 1, 0),
+				wall(4, 4, 1, 0),
+				wall(1, 0, 0, 1),
+				wall(1, 1, 0, 1),
+				wall(2, 0, 0, 1),
+				wall(3, 1, 0, 1),
+				wall(3, 2, 0, 1),
+				wall(4, 2, 0, 1),
+				wall(3, 4, 0, 1),
+				wall(2, 2, 0, 1),
+				wall(2, 3, 0, 1),
+				wall(1, 6, 0, 1),
+				wall(2, 6, 0, 1),
+				wall(4, 5, 0, 1),
+				wall(4, 4, 0, 1),
+				wall(1, 3, 0, 1),
+			];
+
+			for(let i = 0; i < 7; i++)
+			{
+				for(let j = 0; j < 5; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
+			}
+
+			break;
+		}
+		
+		case "all go around":
+		{						
+			referenceOrigin.x = game.center.x - .5 * 5 * kScale;
+			referenceOrigin.y = (.5 * 288) - .5 * 6 * kScale;
+			
+			startingLine.x = referenceOrigin.x + 4 * kScale;
+			startingLine.y = referenceOrigin.y + 4 * kScale;
+			
+			goal.x = referenceOrigin.x + 0 * kScale;
+			goal.y = referenceOrigin.y + 0 * kScale;
+			
+			thisMaze = [
+				wall(0, 0, 5, 0),
+				wall(0, 0, 0, 6),
+				wall(5, 0, 0, 6),
+				wall(0, 6, 5, 0),
+				wall(3, 6, 1, 0),
+				wall(2, 6, 1, 0),
+				wall(1, 6, 1, 0),
+				wall(0, 6, 1, 0),
+				wall(4, 6, 1, 0),
+				wall(3, 3, 1, 0),
+				wall(2, 3, 1, 0),
+				wall(1, 3, 1, 0),
+				wall(1, 2, 1, 0),
+				wall(2, 1, 1, 0),
+				wall(3, 2, 1, 0),
+				wall(4, 5, 1, 0),
+				wall(1, 0, 0, 1),
+				wall(1, 1, 0, 1),
+				wall(1, 2, 0, 1),
+				wall(1, 3, 0, 1),
+				wall(1, 4, 0, 1),
+				wall(2, 0, 0, 1),
+				wall(4, 1, 0, 1),
+				wall(3, 2, 0, 1),
+				wall(3, 3, 0, 1),
+				wall(3, 4, 0, 1),
+				wall(4, 4, 0, 1),
+				wall(5, 5, 0, 1),
+				wall(5, 4, 0, 1),
+				wall(5, 2, 0, 1),
+				wall(5, 3, 0, 1),
+				wall(5, 1, 0, 1),
+				wall(5, 0, 0, 1),
+				wall(2, 5, 0, 1),
+				wall(2, 4, 0, 1),
+			];
+
+			for(let i = 0; i < 6; i++)
+			{
+				for(let j = 0; j < 5; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
+			}
+			break;
+		}
+		
+		case "first custom":
+		{
+			referenceOrigin.x = game.center.x - .5 * 8 * kScale;
+			referenceOrigin.y = 284 - 8 * kScale;
 			
 			startingLine.x = referenceOrigin.x + 1 * kScale;
 			startingLine.y = referenceOrigin.y + 7 * kScale;
@@ -658,6 +1350,42 @@ function createMaze(mazeNum)
 				wall(1, 1, 0, 4),
 				wall(2, 0, 0, 4),
 				wall(3, 1, 0, 4),
+			];
+			
+			break;
+		}
+		case "N":
+		{
+			referenceOrigin.x = game.center.x - 1.5 * kScale;
+			referenceOrigin.y = 2.5 * kScale;
+			
+			startingLine.x = referenceOrigin.x + 0 * kScale;
+			startingLine.y = referenceOrigin.y + 4 * kScale;
+			
+			goal.x = referenceOrigin.x + 2 * kScale;
+			goal.y = referenceOrigin.y + 0 * kScale;
+			
+			thisMazeDots = [];
+			
+			for(let i = 0; i < 5; i++)
+			{
+				for(let j = 0; j < 3; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
+			}
+			
+			thisMaze = [
+				wall(0, 0, 3, 0),
+				wall(0, 0, 0, 5),
+				wall(0, 5, 3, 0),
+				wall(3, 0, 0, 5),
+				
+				wall(1, 1, 0, 4),
+				wall(2, 0, 0, 4)
 			];
 			
 			break;
@@ -1394,7 +2122,7 @@ function createMaze(mazeNum)
 		
 		case "small bends 2":
 		{
-			referenceOrigin.x = 2.5 * kScale;
+			referenceOrigin.x = game.center.x - 2.5 * kScale;
 			referenceOrigin.y = 2 * kScale;
 			
 			startingLine.x = referenceOrigin.x + 2 * kScale;
@@ -1454,6 +2182,77 @@ function createMaze(mazeNum)
 				wall(2, 5, 2, 0),
 				
 				wall(4, 3, 0, 2),
+			];
+			
+			break;
+		}
+		
+		case "small bends 2.2":
+		{
+			referenceOrigin.x = game.center.x - 2.5 * kScale;
+			referenceOrigin.y = 2 * kScale;
+			
+			startingLine.x = referenceOrigin.x + 2 * kScale;
+			startingLine.y = referenceOrigin.y + 5 * kScale;
+			
+			goal.x = referenceOrigin.x + 4 * kScale;
+			goal.y = referenceOrigin.y + 0 * kScale;
+			
+			thisMazeDots = [];
+			
+			for(let i = 0; i < 6; i++)
+			{
+				for(let j = 0; j < 5; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
+			}
+			
+			thisMaze = [
+				wall(0,
+					0,
+					5,
+					0),
+				
+				wall(0,
+					0,
+					0,
+					6),
+				
+				wall(0,
+					6,
+					5,
+					0),
+				
+				wall(5,
+					0,
+					0,
+					6),
+				
+				wall(2, 0, 0, 1),
+				wall(4, 1, 1, 0),
+				wall(4, 1, 0, 1),
+				wall(3, 1, 1, 0),
+				wall(1, 1, 0, 1),
+				wall(1, 2, 2, 0),
+				
+				wall(0, 2, 1, 0),
+				
+				wall(3, 2, 0, 1),
+				wall(3, 3, 1, 0),
+				wall(1, 3, 1, 0),
+				wall(0, 4, 1, 0),
+				
+				wall(2, 3, 0, 1),
+				wall(2, 4, 3, 0),
+				
+				wall(1, 4, 0, 1),
+				wall(2, 5, 2, 0),
+				
+				wall(4, 4, 0, 1),
 			];
 			
 			break;
@@ -1532,7 +2331,7 @@ function createMaze(mazeNum)
 		
 		case "big middle 1":
 		{
-			referenceOrigin.x = 1.25 * kScale;
+			referenceOrigin.x = game.center.x - 4 * kScale;
 			referenceOrigin.y = 1.5 * kScale;
 			
 			startingLine.x = referenceOrigin.x + 3 * kScale;
@@ -1605,7 +2404,7 @@ function createMaze(mazeNum)
 		}
 		case "long to corner":
 		{
-			referenceOrigin.x = 1.25 * kScale;
+			referenceOrigin.x = game.center.x - 4 * kScale;
 			referenceOrigin.y = 1.5 * kScale;
 			
 			startingLine.x = referenceOrigin.x + 3 * kScale;
@@ -1682,7 +2481,7 @@ function createMaze(mazeNum)
 		case "fingers":
 		{
 			referenceOrigin.x = game.center.x - 4 * kScale;
-			referenceOrigin.y = 2.25 * kScale;
+			referenceOrigin.y = 1.5 * kScale;
 			
 			startingLine.x = referenceOrigin.x;
 			startingLine.y = referenceOrigin.y + 6 * kScale;
@@ -2140,34 +2939,43 @@ function createMaze(mazeNum)
 			
 			break;
 		}
-		default:
+		case "combo 1":
 		{
-			if(!gameWon)
+			referenceOrigin.x = game.center.x - .5 * 5 * kScale;
+			referenceOrigin.y = (.5 * 288) - .5 * 5 * kScale;
+			
+			startingLine.x = referenceOrigin.x + 1 * kScale;
+			startingLine.y = referenceOrigin.y + 3 * kScale;
+			
+			goal.x = referenceOrigin.x + 4 * kScale;
+			goal.y = referenceOrigin.y + 1 * kScale;
+			
+			thisMaze = [
+				wall(0, 0, 5, 0),
+				wall(0, 0, 0, 5),
+				wall(5, 0, 0, 5),
+				wall(0, 5, 5, 0),
+				wall(1, 4, 1, 0),
+				wall(1, 2, 1, 0),
+				wall(2, 2, 1, 0),
+				wall(4, 1, 1, 0),
+				wall(4, 4, 1, 0),
+				wall(1, 0, 0, 1),
+				wall(3, 0, 0, 1),
+				wall(4, 1, 0, 1),
+				wall(4, 2, 0, 1),
+				wall(3, 4, 0, 1),
+				wall(3, 3, 0, 1),
+				wall(3, 2, 0, 1),
+				wall(1, 2, 0, 1),
+				wall(1, 3, 0, 1),
+				wall(2, 3, 0, 1),
+				wall(2, 1, 0, 1),
+			];
+
+			for(let i = 0; i < 5; i++)
 			{
-				gameWon = true;
-				
-				game.alert(`You win! Great
-					job moving the robotic
-					vehicle through all
-					the mazes. Maybe you
-					will be a programmer???`);
-				return;
-			}
-		
-			referenceOrigin.x = 1.25 * kScale;
-			referenceOrigin.y = 1.5 * kScale;
-			
-			startingLine.x = referenceOrigin.x + 4 * kScale;
-			startingLine.y = referenceOrigin.y + 7 * kScale;
-			
-			goal.x = referenceOrigin.x + 7 * kScale;
-			goal.y = referenceOrigin.y + 0 * kScale;
-			
-			thisMazeDots = [];
-			
-			for(let i = 0; i < 8; i++)
-			{
-				for(let j = 0; j < 8; j++)
+				for(let j = 0; j < 5; j++)
 				{
 					thisMazeDots.push(
 						dot(j,
@@ -2176,11 +2984,51 @@ function createMaze(mazeNum)
 				}
 			}
 			
+			break;
+		}
+		default:
+		{
+			if(!gameWon)
+			{
+				gameWon = true;
+				document.body.classList.add("game-won");
+				
+				game.alert(`<b>You win!</b>
+					<br>
+					<br>
+					Great
+					job moving the robotic
+					tank through all
+					the mazes. Maybe you
+					will be a programmer???`);
+			}
+			
+			let fullWidthSquares = Math.ceil( game.width / kScale );
+			
+			let fullHeightSquares = Math.ceil( game.width / kScale );
+			
+			referenceOrigin.x = game.center.x - .5 * fullWidthSquares * kScale;
+			referenceOrigin.y = 0;
+			
+			startingLine.x = referenceOrigin.x + CMRandom.range(0, fullWidthSquares) * kScale;
+			startingLine.y = referenceOrigin.y + CMRandom.range(0, fullWidthSquares) * kScale;
+			
+			do
+			{
+				goal.x = referenceOrigin.x + CMRandom.range(0, fullWidthSquares) * kScale;
+				goal.y = referenceOrigin.y + CMRandom.range(0, fullWidthSquares) * kScale;
+			}
+			while(startingLine.x === goal.x || startingLine.y === goal.y)
+			
+			thisMazeDots = [];
+			
+			// Note: start/goal are kept in square,
+			// but you CAN go all over the screen
 			thisMaze = [
-				wall(0, 0, 8, 0),
-				wall(0, 0, 0, 8),
-				wall(0, 8, 8, 0),
-				wall(8, 0, 0, 8),
+				wall(0, 0, fullWidthSquares, 0),
+				wall(0, 0, 0, fullHeightSquares),
+				wall(0, fullHeightSquares, fullWidthSquares, 0),
+				wall(fullWidthSquares, 0, 0, fullHeightSquares),
 			];
 			
 			break;

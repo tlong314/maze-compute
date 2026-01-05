@@ -1,29 +1,38 @@
 
-todo
-Next
-add a "display" array that says complex function names during small internal moves (i.e., say 'zigzag("left")' and not "turning left")
+Maze Variations:
+14 (move that one wall)
+15 (turn around only - vary the length)
+16 
+26 (first custom - make them go left?)
+"all numbers" - do a mirror image
 
-- Create some simple mazes for learning complex functions (tutorial-ish)
-- Move currently identified "good" function mazes back
-- Create more mazes and add them (Lego)
+- "bull" keep/
+- remove horizontal line on bottom right area
+- also, have version with lots of openings
 
-- Add a more interesting end screen
+
+
+Do not vary:
+16 (all go around)
+18 (all zigzag)
+27 too tall
+
+
+//
+
+Later:
+
 - Add slight randomizations to each maze,
-	so replay is more interesting
-- Add a button next to "Programmed Instructions:" that lets player toggle the view between horizontal array and vertical list (let vertical list have bigger font, so it's an option if you have bad eyes)
-- Update tank drawing
-	Direction should be more clear (orange triangle?)
-	Wheels should move slightly
-- Add "view" option for complex functions
-	Shows function string
-	NOTE: only need ONE eye/view button per row (use IF/THEN in the code)
+ so replay is more interesting
 - Add a "skip tutorial" button?
 
 - maybe... add a "dance" button
 	left, right, left, left, left, left
 	(returns back where it started)
 	Make this a bonus, or an easter egg
-- maybe give users the option to name/rename the complex functions themselves
+	- Or...
+	could give the player the option to
+	make their own dance function.
 
 //
 
@@ -68,8 +77,11 @@ Name, original index, difficulty (1-10), notes
 Mazes that work well with extra functions
 
 "M" 8
+
 "curl out" 9 (works well in both modes)
 "squiggles" 10 (works well in both modes)
+
+
 "platforms" 11 kind of works
 
 "stairs" 14 (definitely) stairs
@@ -77,7 +89,8 @@ Mazes that work well with extra functions
 		or rework the numbers on zigzag
 	Yes, it works but not as expected
 
-"small bends 1" 15 pretty good
+-- "small bends 1" 15 pretty good
+
 "small bends 2" 16 pretty good (since 15 and 16 are similar, maybe make one happen before extra functions)
 
 "fingers" 19 very good

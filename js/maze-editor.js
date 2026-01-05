@@ -1,30 +1,32 @@
 /**
- * Allows user to edit a new 8x8
- * maze.
- * Use left-click to add a line,
- * and "v" key to toggle
- * between horizontal and vertical
- * lines.
- * On each edit, an updated version
- * of the maze-building code is
- * printed to the console.
+ * Allows user to edit a new
+ * rectangular maze.
+ * Use keys to choose what is
+ * being edited.
+ * "w" - maze width (follow with a number)
+ * "h" - maze height (follow with a number)
+ * "s" - starting square (then click)
+ * "g" - goal (then click)
+ * "h" - horizontal lines (click to toggle)
+ * "v" - vertical lines (click to toggle)
+ * "p" - toggle print mode (prints updates to console)
+ * "t" - Show pop-up textarea with current maze code
  *
  * Note: the content in this file is
  * only used to design new mazes.
  * Nothing in this file is necessary
  * for normal gameplay.
+ *
+ * @param {string} [queryString=""] - A query to build out a starting maze
+ * @param {boolean} [printCurrent=false] - just print current maze details to console
  */
-function enableMazeEditor()
+function enableMazeEditor(queryString="", printCurrent=false)
 {
-	editMode = true;
-
 	// Note: 288 is y-position of instructions area
 	let availableHeight = 288;
 	
-	// whether to print maze code to the console
+	// whether to print each code update to the console
 	let printMode = false;
-	// ... or to a pop-up textarea element...
-	let textareaMode = false;
 	
 	let mw = 8;
 	let mh = 8;
@@ -37,16 +39,50 @@ function enableMazeEditor()
 	let mhArr = [];
 	let mvArr = [];
 	
-	let offsetX = game.center.x - .5 * 8 * kScale;
-	let offsetY = .5 * availableHeight - .5 * 8 * kScale;
+	let offsetX = game.center.x - .5 * mw * kScale;
+	let offsetY = .5 * availableHeight - .5 * mh * kScale;
 	let vMode = "s";
+	
+	if( printCurrent )
+	{
+		console.log( getCurrentMazeData() );
+		return;
+	}
+	
+	editMode = true;
 
 	game.onkeydown = function(evt) {
 		if(evt.key === "p")
+		{
 			printMode = !printMode;
+			updateMaze();
+		}
 		else
 		if(evt.key === "t")
-			textareaMode = !textareaMode;
+		{
+			let mazeText = updateMaze();
+
+			game.alert(`
+				<textarea name="mazeCode">
+				${mazeText}
+				</textarea>
+				`);
+		}
+		else
+		if(["1", "2", "3", "4", "5", "6", "7", "8", "9"].includes(evt.key))
+		{
+			if(vMode === "w")
+			{
+				mw = parseInt(evt.key);
+				updateMaze();
+			}
+			else
+			if(vMode === "h")
+			{
+				mh = parseInt(evt.key);
+				updateMaze();
+			}
+		}
 		else
 			vMode = evt.key;
 	};
@@ -60,12 +96,12 @@ function enableMazeEditor()
 		let x = CMGame.clamp(Math.round((point.x - offsetX) / kScale), 0, mw - 1);
 		let y = CMGame.clamp(Math.round((point.y - offsetY) / kScale), 0, mh - 1);
 		
-		if(vMode === "v")
+		if(vMode === "v" || vMode === "g" || vMode === "s")
 		{
 			y = CMGame.clamp(Math.floor((point.y - offsetY) / kScale), 0, mh - 1);
 		}
-		else
-		if(vMode === "h")
+		
+		if(vMode === "h" || vMode === "g" || vMode === "s")
 		{
 			x = CMGame.clamp(Math.floor((point.x - offsetX) / kScale), 0, mw - 1);
 		}
@@ -138,63 +174,12 @@ function enableMazeEditor()
 		updateMaze();
 	};
 	
-	game.onrightclick = function(e) {
-		// changed to "toggle" method onclick
-		return;
-		
-		let ex = e.clientX - game.canvas.getBoundingClientRect().left;
-		let ey = e.clientY - game.canvas.getBoundingClientRect().top;
-		let point = {x: ex, y: ey};
-		
-		let x = CMGame.clamp(Math.round((point.x - offsetX) / kScale), 0, mw - 1);
-		let y = CMGame.clamp(Math.round((point.y - offsetY) / kScale), 0, mh - 1);
-		let proposedPoint = new CMPoint(x, y);
-		
-		if(vMode === "v")
-		{
-			y = CMGame.clamp(Math.floor((point.y - offsetY) / kScale), 0, mh - 1);
-		}
-		else
-		if(vMode === "h")
-		{
-			x = CMGame.clamp(Math.floor((point.x - offsetX) / kScale), 0, mw - 1);
-		}
-		
-		if(vMode === "v")
-		{
-			for(let i = 0; i < mvArr.length; i++)
-			{
-				let existingPoint = mvArr[i];
-				if(existingPoint.isPoint(proposedPoint))
-				{
-					CMGame.pluckFrom(mvArr, existingPoint);
-					updateMaze();
-					return;
-				}
-			}
-		}
-		else
-		if(vMode === "h")
-		{
-			for(let i = 0; i < mhArr.length; i++)
-			{
-				let existingPoint = mhArr[i];
-				if(existingPoint.isPoint(proposedPoint))
-				{
-					CMGame.pluckFrom(mhArr, existingPoint);
-					updateMaze();
-					return;
-				}
-			}			
-		}
-	};
-
 	/**
 	 * Gathers query variables and
 	 * calls to rebuild the maze.
 	 */
 	function updateMaze()
-	{	
+	{
 		let queryObject = {
 			w: mw,
 			h: mh,
@@ -210,6 +195,9 @@ function enableMazeEditor()
 			va: mvArr
 		};
 		
+		offsetX = game.center.x - .5 * mw * kScale;
+		offsetY = .5 * availableHeight - .5 * mh * kScale;
+		
 		buildMazeFromQuery(queryObject);
 	}
 
@@ -221,23 +209,26 @@ function enableMazeEditor()
 	 * 
 	 * Not for in-game use (currently).
 	 *
-	 * @param {object} query - A direct query to use instead of URL search string
+	 * @param {object|string} query - A direct query to use instead of URL search string
 	 * @returns {string}
 	 */
 	function buildMazeFromQuery(query)
 	{
 		/*
-			let exampleString = "game.url?w=3&h=5&sx=0&sy=0&gx=0&gy=0&h=0,1,2,2,4,4,5,5&v=3,2,0,0,4,8,9,1";
+			example URL query string: "mygame.url?w=3&h=5&sx=0&sy=0&gx=0&gy=0&h=0,1,2,2,4,4,5,5&v=3,2,0,0,4,8,9,1";
 			
-			let exampleQuery = {
-			w:3,
-			h:5,
-			sx:0,
-			sy:0,
-			gx:0,
-			gy:0,
-			ho:"0,1,2,2,4,4,5,5", // or [{x: 0, y:1}], etc.
-			ve:"3,2,0,0,4,8,9,1" // or [{x: 3, y:2}], etc.
+			example query object:
+			{
+				w:3,
+				h:5,
+				sx:0,
+				sy:0,
+				gx:0,
+				gy:0,
+				hs: "0,1,2,2,4,4,5,5",
+				vs: "3,2,0,0,4,8,9,1",
+				ha: [{x:0, y:1}, {x:2, y:2} .. etc.]
+				va: [{x:3, y:2}, {x:0, y:0}.. etc.]
 			}
 		*/
 		
@@ -261,41 +252,11 @@ function enableMazeEditor()
 		let startSquareY = parseInt( params.get("sy") || 0 );
 		let goalSquareX = parseInt( params.get("gx") || 0 );
 		let goalSquareY = parseInt( params.get("gy") || 0 );
-		
 		let hLines = [];
-		/*
-		let hString = params.get("hs") || "";
-		if(hString !== "")
-		{
-			let hArray = hString.split(",");
-			for(let i = 0; i < hArray.length; i += 2)
-			{
-				hLines.push({
-					x: parseInt(hArray[i]) || 0,
-					y: parseInt(hArray[i + 1]) || 0
-				});
-			}
-		}
-		*/
-		
 		let vLines = [];
-		/*
-		let vString = params.get("vs") || "";
-		if(vString !== "")
-		{
-			let vArray = vString.split(",");
-			for(let i = 0; i < vArray.length; i += 2)
-			{
-				vLines.push({
-					x: parseInt(vArray[i]) || 0,
-					y: parseInt(vArray[i + 1]) || 0
-				});
-			}
-		}
-		*/
 		
 		let hA = params.get("ha");
-		if(hA.length > 0)
+		if(hA && hA.length > 0)
 		{
 			hLines = [];
 			for(let i = 0; i < hA.length; i++)
@@ -303,14 +264,44 @@ function enableMazeEditor()
 				hLines.push(new CMPoint(hA[i].x, hA[i].y));
 			}
 		}
+		else
+		{
+			let hString = params.get("hs") || "";
+			if(hString !== "")
+			{
+				let hArray = hString.split(",");
+				for(let i = 0; i < hArray.length; i += 2)
+				{
+					hLines.push({
+						x: parseInt(hArray[i]) || 0,
+						y: parseInt(hArray[i + 1]) || 0
+					});
+				}
+			}
+		}
 		
 		let vA = params.get("va");
-		if(vA.length > 0)
+		if(vA && vA.length > 0)
 		{
 			vLines = [];
 			for(let i = 0; i < vA.length; i++)
 			{
 				vLines.push(new CMPoint(vA[i].x, vA[i].y));
+			}
+		}
+		else
+		{
+			let vString = params.get("vs") || "";
+			if(vString !== "")
+			{
+				let vArray = vString.split(",");
+				for(let i = 0; i < vArray.length; i += 2)
+				{
+					vLines.push({
+						x: parseInt(vArray[i]) || 0,
+						y: parseInt(vArray[i + 1]) || 0
+					});
+				}
 			}
 		}
 		
@@ -349,13 +340,12 @@ function enableMazeEditor()
 				wall(line.x, line.y, 0, 1)
 			);
 		
-		for(let i = 0; i < mazeWidthSquares; i++)
+		for(let i = 0; i < mazeHeightSquares; i++)
 		{
-			for(let j = 0; j < mazeHeightSquares; j++)
+			for(let j = 0; j < mazeWidthSquares; j++)
 			{
 				thisMazeDots.push(
-					dot(j,
-					i)
+					dot(j, i)
 				);
 			}
 		}
@@ -374,67 +364,140 @@ function enableMazeEditor()
 		
 		let mazeCodeString =
 	`
-		referenceOrigin.x = game.center.x - .5 * ${mazeWidthSquares} * kScale;
-		referenceOrigin.y = (.5 * ${availableHeight}) - .5 * ${mazeHeightSquares} * kScale;
-		
-		startingLine.x = referenceOrigin.x + ${startSquareX} * kScale;
-		startingLine.y = referenceOrigin.y + ${startSquareY} * kScale;
-		
-		goal.x = referenceOrigin.x + ${goalSquareX} * kScale;
-		goal.y = referenceOrigin.y + ${goalSquareY} * kScale;
-		
-		thisMaze = [
-			wall(0, 0, ${mazeWidthSquares}, 0),
-			wall(0, 0, 0, ${mazeHeightSquares}),
-			wall(${mazeWidthSquares}, 0, 0, ${mazeHeightSquares}),
-			wall(0, ${mazeHeightSquares}, ${mazeWidthSquares}, 0),
+			referenceOrigin.x = game.center.x - .5 * ${mazeWidthSquares} * kScale;
+			referenceOrigin.y = (.5 * ${availableHeight}) - .5 * ${mazeHeightSquares} * kScale;
+			
+			startingLine.x = referenceOrigin.x + ${startSquareX} * kScale;
+			startingLine.y = referenceOrigin.y + ${startSquareY} * kScale;
+			
+			goal.x = referenceOrigin.x + ${goalSquareX} * kScale;
+			goal.y = referenceOrigin.y + ${goalSquareY} * kScale;
+			
+			thisMaze = [
+				wall(0, 0, ${mazeWidthSquares}, 0),
+				wall(0, 0, 0, ${mazeHeightSquares}),
+				wall(${mazeWidthSquares}, 0, 0, ${mazeHeightSquares}),
+				wall(0, ${mazeHeightSquares}, ${mazeWidthSquares}, 0),
 `;
 		
 		for(let line of hLines)
 		{
-			mazeCodeString +=
-`			wall(${line.x}, ${line.y}, 1, 0),
+				mazeCodeString +=
+`				wall(${line.x}, ${line.y}, 1, 0),
 `;
 		}
 		
 		for(let line of vLines)
 		{
-			mazeCodeString +=
-`			wall(${line.x}, ${line.y}, 0, 1),
+				mazeCodeString +=
+`				wall(${line.x}, ${line.y}, 0, 1),
 `;
 		}
 
 		mazeCodeString +=
-`		];
+`			];
 `;
 
 		mazeCodeString += `
-		for(let i = 0; i < ${mazeWidthSquares}; i++)
-		{
-			for(let j = 0; j < ${mazeHeightSquares}; j++)
+			for(let i = 0; i < ${mazeHeightSquares}; i++)
 			{
-				thisMazeDots.push(
-					dot(j,
-					i)
-				);
+				for(let j = 0; j < ${mazeWidthSquares}; j++)
+				{
+					thisMazeDots.push(
+						dot(j,
+						i)
+					);
+				}
 			}
-		}
 	`;
 
 		if(printMode)
 			console.log(mazeCodeString);
 		
-		if(textareaMode)
-		{
-			game.alert(`
-			<textarea name="mazeCode">
-			${mazeCodeString}
-			</textarea>
-			`);
-		}
 		return mazeCodeString;
 	}
+	
+	/**
+	 * Gets all key details about the
+	 * currently displayed maze.
+	 * Mainly used for editing an existing
+	 * maze to create a new one. The
+	 * returned object has keys in these
+	 * definitions, using a maze square as
+	 * the main metric:
+	 * w - width of maze (in squares)
+	 * h - height of maze
+	 * sx - starting square from left of maze
+	 * sy - starting square from top of maze
+	 * gx - goal square from left of maze
+	 * gy - goal square from top of maze
+	 * hs - string of horizontal point values
+	 * vs - string of vertical point values 
+	 * ox - top left x on screen
+	 * oy - top left y on screen
+	 *
+	 * @returns {object}
+	 */
+	function getCurrentMazeData()
+	{
+		let hString = "",
+			vString = "",
+			hA = [],
+			vA = [],
+			maxWidth = 1,
+			maxHeight = 1;
+		
+		for(let i = 0; i < thisMaze.length; i++)
+		{
+			let edge = thisMaze[i];
 			
+			let edgeX = Math.floor((edge.x - referenceOrigin.x) / kScale );
+			let edgeY = Math.floor((edge.y - referenceOrigin.y) / kScale );
+			
+			let edgeWidth = Math.floor( edge.width / kScale );
+			let edgeHeight = Math.floor( edge.height / kScale );
+			
+			if( edge.height <= 5) // horizontal
+			{
+				hA.push( edgeX );
+				hA.push( edgeY );
+				
+				maxWidth = Math.max(maxWidth, edgeX + edgeWidth);
+			}
+			else // vertical
+			{
+				vA.push( edgeX );
+				vA.push( edgeY );
+				
+				maxHeight = Math.max(maxHeight, edgeY + edgeHeight);
+			}
+		}
+		
+		let query = {
+			w: maxWidth,
+			h: maxHeight,
+			sx: Math.floor((startingLine.x - referenceOrigin.x ) / kScale ),
+			sy: Math.floor((startingLine.y - referenceOrigin.y ) / kScale ),
+			gx: Math.floor((goal.x - referenceOrigin.x ) / kScale ),
+			gy: Math.floor((goal.y - referenceOrigin.y ) / kScale ),
+			hs: hA.join(","),
+			vs: vA.join(","),
+			ox: referenceOrigin.x,
+			oy: referenceOrigin.y,
+			url: ""
+		};
+		
+		let search = `w=${query.w}&h=${query.h}` +
+			`&sx=${query.sx}&sy=${query.sy}` +
+			`&gx=${query.gx}&gy=${query.gy}` +
+			`&ox=${query.ox}&oy=${query.oy}` +
+			`&hs=${query.hs}&vs=${query.vs}`;
+		
+		query.url = "https://collegemathgames/games/maze-compute/index.html?" + search;
+		
+		return query;
+	}
+	
 	// initial print to screen (blank maze)
 	updateMaze();
 }

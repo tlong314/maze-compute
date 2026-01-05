@@ -58,8 +58,10 @@
 {
 	left: 188px;
 	width: 32px;
-	min-width: 32px;	
+	min-width: 32px;
 	font-size: medium;
+	
+	font-family: monospace, Times New Roman, serif;
 }
 
 #cmWrapper input[type="number"]
@@ -87,7 +89,7 @@ button,
 	transition: opacity 1s ease-in;
 }
 
-.hidden2
+.hidden
 {
 	opacity: 0;
 	display: none;
@@ -167,6 +169,22 @@ button,
 	height: 140px;
 	height: 182px;
 	color: white;
+}
+
+#functionButtonHolder button.eye
+{
+	min-width: 24px;
+    max-width: 24px;
+    width: 24px;
+	min-height: 30px;
+	height: 30px;
+    color: lightgray;
+    background: gray;
+}
+
+#functionButtonHolder button.eye img
+{
+	vertical-align: middle;
 }
 
 #numberButtonInstructions
@@ -254,6 +272,8 @@ button,
 	top: 95px;
 	
 	background-color: rgb(235, 200, 200);
+	
+	font-weight: bold;
 }
 
 #functionButtonArea
@@ -261,23 +281,26 @@ button,
 	background: gray;
 	position: absolute;
     left: 10px;
-    top: 20px;
+    top: 16px;
+	
+	padding-top: 4px;
     width: 290px;
-    height: 142px;
+    height: 148px;
 }
 
 #functionButtonHolder button
 {
+	/* 136px width with 14px font was nice but big */
 	padding: 0;
-	min-width: 136px;
-	max-width: 136px;
-	width: 136px;
+	min-width: 120px;
+	max-width: 120px;
+	width: 120px;
 	min-height: 30px;
 	max-height: 30px;
 	height: 30px;
 	color: black;
 	margin: 3px 2px;
-	font-size: 14px;
+	font-size: 12px;
 	
 	position: static;
 	
@@ -286,18 +309,28 @@ button,
 }
 
 #functionButtonHolder button#fbuttonX,
-#cbuttonX1, .cbuttonX
+#cbuttonX_turnAround,
+#cbuttonX_goAround,
+#cbuttonX_zigzag,
+#cbuttonX_turnCorner
 {
 	position: absolute;
-	right: 8px;
+	right: 6px;
 	top: 5px;
 	margin: 0;
 	min-width: 30px;
 	max-width: 30px;
 	width: 30px;
 	color: black;
+	min-height: 1em;
+	font-weight: bold;
 	
 	background-color: rgb(235, 200, 200);
+}
+
+#functionButtonHolder button#fbuttonX
+{
+	font-size: 16px;
 }
 
 #programmedInstructionsSpan
@@ -311,6 +344,20 @@ button,
 	box-sizing: border-box;
 	display: inline-block;
 	border: none;
+}
+
+#cmWrapper button#printToggleBtn
+{
+	position: absolute;
+    right: 5px;
+    min-width: 44px;
+    width: 20px;
+    top: 3px;
+    height: 22px;
+    min-height: 22px;
+    padding: 0;
+    font: 12px / 12px Arial, sans-serif;
+    bottom: unset;
 }
 
 #movesDisplay
@@ -335,9 +382,15 @@ button,
 	padding: 4px 6px;
 }
 
-#movesDisplay, #movesDisplay span
+#movesDisplay span
 {
 	font: 16px/20px Times New Roman, serif;
+}
+
+#movesDisplay.large,
+#movesDisplay.large span
+{
+	font: 18px/27px Times New Roman, serif;
 }
 
 #movesDisplay span.str
@@ -355,6 +408,17 @@ button,
 #movesDisplay span.smallest
 {
 	font-size: xx-small;
+}
+
+.game-won #programmedInstructionsSpan
+{
+	top: 333px;
+}
+
+.game-won #movesDisplay
+{
+	height: 64px;
+	top: 360px;
 }
 
 @keyframes blue-fade {
@@ -400,14 +464,9 @@ button,
 	animation-fill-mode: forwards;
 }
 
-#runMazeBtnInstructions
+.blue-highlight.blue-highlight-long
 {
-	position: absolute;
-	top: 200px;
-	box-sizing: border-box;
-	padding: 4px 8px;
-	
-	display: none;
+	animation-iteration-count: 3;
 }
 
 .str
@@ -415,9 +474,11 @@ button,
 	color: rgb(255, 180, 42);
 }
 
-.num
+.num,
+.number
 {
 	color: yellow;
+	color: rgb(236, 236, 124);
 }
 
 .bracket
@@ -439,6 +500,11 @@ button,
 	color: rgb(179, 179, 179);
 }
 
+.message
+{
+	display: inline-block;
+}
+
 .cm-cs-func
 {
 	
@@ -450,7 +516,10 @@ button,
 	color: rgb(255, 180, 42);
 }
 
-#codeViewer1
+#codeViewer_turnAround,
+#codeViewer_zigzag,
+#codeViewer_goAround,
+#codeViewer_turnCorner
 {
 	display: none;
 }
@@ -458,14 +527,14 @@ button,
 .code-view
 {
 	position: absolute;
-	top: 10px;
+	top: 0px;
 	left: 5px;
 	
-	background: rgba(0, 0, 0, 0.895);
+	background: rgba(0, 0, 0, 0.95);
 	color: rgb(220, 221, 222);
 	width: 310px;
-	height: 450px;
-	padding: 30px 24px 0;
+	height: 480px;
+	padding: 0px 12px;
 	
 	box-sizing: border-box;
 }
@@ -482,6 +551,11 @@ button,
     top: -50px;
     width: 1000px;
     min-height: 520px;
+}
+
+code
+{
+	font-family: monospace, Times New Roman, serif;
 }
 </style>
 </head>
@@ -517,9 +591,13 @@ button,
 	
 	<span id="programmedInstructionsSpan" class="cm-gray cm-text-white hidden">
 		Programmed Instructions:
+		
+		<button id="printToggleBtn">
+			View
+		</button>
 	</span>
 	
-	<div id="movesDisplay" spellcheck="false" class="hidden" readonly>
+	<div id="movesDisplay" class="hidden cm-pointer-events">
 	<span class='comment'> // This screen just shows your moves...</span>
 	<br>
 	<span class="bracket">[</span>start()<span class="bracket">]</span>
@@ -529,15 +607,6 @@ button,
 	turn(<span class='str'>"right"</span>)
 	wait(<span class='num'>3</span>)<span class="bracket">]</span>
 	-->
-	</div>
-	
-	<div id="runMazeBtnInstructions">
-		- Get the tank to the goal.
-		<br>
-		- Your instructions
-		automatically include a "start()" function.
-		<br>
-		- In this game, once the tank has started it must keep moving at each "time step" (either turn or move forward).
 	</div>
 
 	<div id="buttonHolder">
@@ -553,7 +622,7 @@ button,
 		</button>
 		<input type="number" min="0" step="1" value="1" id="stepInput" class="hidden none" />
 		
-		<button id="fBtn" class="cm-variable cm-almost_black cm-text-white hidden">
+		<button id="fBtn" class="cm-almost_black cm-text-white hidden">
 			f
 		</button>
 		<button id="runMazeBtn" class="cm-green cm-text-white">
@@ -591,21 +660,41 @@ button,
 	<div id="functionButtonHolder">
 		<div id="functionButtonArea">
 			<button id="button1f">turn_around( )</button>
+			<button id="button1fEye" class="eye"><img src="img/eye.png" width="15" height="auto" /></button>
 			<br/>
-			<button id="button2f">zigzag(<span class="cm-cs-var">"left"</span>)</button>
-			<button id="button2ff">zigzag(<span class="cm-cs-var">"right"</span>)</button>
-			<br/>
+			
 			<button id="button3f">turn_corner(<span class="cm-cs-var">"left"</span>)</button>
 			<button id="button3ff">turn_corner(<span class="cm-cs-var">"right"</span>)</button>
+			<button id="button3fEye" class="eye"><img src="img/eye.png" width="15" height="auto" /></button>
 			<br/>
-			<button id="button4f">go_around(<span class="cm-cs-var">"left"</span>)</button>			
-			<button id="button4ff">go_around(<span class="cm-cs-var">"right"</span>)</button>
 			
+			<button id="button4f">go_around(<span class="cm-cs-var">"left"</span>)</button>	
+			<button id="button4ff">go_around(<span class="cm-cs-var">"right"</span>)</button>
+			<button id="button4fEye" class="eye"><img src="img/eye.png" width="15" height="auto" /></button>
+			<br/>
+			
+			<button id="button2f">zigzag(<span class="cm-cs-var">"left"</span>)</button>
+			<button id="button2ff">zigzag(<span class="cm-cs-var">"right"</span>)</button>
+			<button id="button2fEye" class="eye"><img src="img/eye.png" width="15" height="auto" /></button>
+			<br/>
 			<button id="fbuttonX">&times;</button>
 		</div>
 	</div>
 	
-	<div id="codeViewer1" class="code-view">
+	<div id="codeViewer_turnAround" class="code-view">
+<span class="message comment">
+Each of the 4 extra functions<br>
+calls a set of other instructions.<br>
+<br>
+Functions can be written in<br>
+different ways, but this code can<br>
+give you an idea about what will<br>
+happen when the function is called.<br>
+</span>
+<br>
+<br>
+<hr>
+<br>
 		<code>
 <span class="comment">/**<br>
 &nbsp;* Turns the tank until it<br>
@@ -613,12 +702,100 @@ button,
 &nbsp;*/</span><br>
 <span class="keyword">function</span> turn_around()<br>
 <span class="bracket">{</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_left()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_left()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// turning right ends the same</span><br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;turn_left();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;turn_left();<br>
 <span class="bracket">}</span><br>
 		</code>
 	
-	<button id="cbuttonX1">&times;</button>
+		<button id="cbuttonX_turnAround" class="c-buttonX">&times;</button>
+	</div>
+
+	<div id="codeViewer_zigzag" class="code-view">
+		<code>
+<span class="comment">/**<br>
+&nbsp;* Moves forward, side, forward<br>
+&nbsp;* @param way - "right" or "left"<br>
+&nbsp;*/</span><br>
+<span class="keyword">function</span> zigzag( way )<br>
+<span class="bracket">{</span>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span>(way <span class="keyword">is</span> <span class="str">"left"</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_left();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_right();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">}</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">else</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span>(way <span class="keyword">is</span> <span class="str">"right"</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_right();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_left();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">}</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+<span class="bracket">}</span><br>
+		</code>
+
+		<button id="cbuttonX_zigzag" class="c-buttonX">&times;</button>
+	</div>
+	
+	<div id="codeViewer_turnCorner" class="code-view">
+		<code>
+<span class="comment">/**<br>
+&nbsp;* Moves up and to the side<br>
+&nbsp;* @param way - "right" or "left"<br>
+&nbsp;*/</span><br>
+<span class="keyword">function</span> turn_corner( way )<br>
+<span class="bracket">{</span>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span>(way <span class="keyword">is</span> <span class="str">"left"</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_left();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">}</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">else</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_right();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">}</span><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+<span class="bracket">}</span><br>
+		</code>
+
+		<button id="cbuttonX_turnCorner" class="c-buttonX">&times;</button>
+	</div>
+	
+		<div id="codeViewer_goAround" class="code-view">
+		<code>
+<span class="comment">/**<br>
+&nbsp;* Curls around a wall<br>
+&nbsp;* @param way - "right" or "left"<br>
+&nbsp;*/</span><br>
+<span class="keyword">function</span> go_around( way )<br>
+<span class="bracket">{</span>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span>(way <span class="keyword">is</span> <span class="str">"left"</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_left();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_left();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">}</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">else</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span>(way <span class="keyword">is</span> <span class="str">"right"</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_right();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;turn_right();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="bracket">}</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;wait(<span class="number">1</span>);<br>
+<span class="bracket">}</span><br>
+		</code>
+
+		<button id="cbuttonX_goAround" class="c-buttonX">&times;</button>
 	</div>
 </div>
 <script src="../../scripts/cmgame/js/cmgame.js"></script>
@@ -642,6 +819,7 @@ window.$id = document.getElementById.bind(document);
 
 const kScale = 30;
 const kWaitFrames = 30; // time delay on screen - 60 seems about right (intentionally slow)
+const kDots = "..."; // represents a waiting move
 
 let dotColor = "rgb(235, 235, 175)",
 	dotRadius = 2,
@@ -649,7 +827,8 @@ let dotColor = "rgb(235, 235, 175)",
 	stepCounter = 0, // steps in current action
 	totalStepCounter = 0, // total steps through maze, for checking optimal route
 	direction = 0, // 0 - North, 1 - E, 2 - S, 3 - W
-	currentAction = "",
+	currentAction = "", // internal
+	currentHeader = "", // display on top of screen
 	navigationFrameCount = -1, // frames from start of moving through maze
 	missionStatus = "In Progress", // Failed, Success, In Progress
 	navRunning = false, // moving through maze
@@ -657,39 +836,29 @@ let dotColor = "rgb(235, 235, 175)",
 	stepsBeforeNextMove = 0,
 	playerStart = new CMPoint(),
 	edgeWidth = 2,
-	edgeColor = "black", // CMColor.ORANGE,
+	edgeColor = "black",
 	gameWon = false,
 	blueTextColor = "rgb(25, 15, 235)",
 	moveIndex = 0,
 	thisMaze = [],
 	thisMazeDots = [],
 	storedMoves = ["start"],
-	storedMovesSimplified = ["start"],
-	editMode = false;
+	movesForBlackScreen = ["start"],
+	movesForHeader = ["start"],
+	editMode = false,
+	verticalTextMode = false,
+	hiddenGoal = false;
 
 CMGame.onpageload = function() {
 	$id("leftBtn").addEventListener("click", function(e) {
 		e.preventDefault();
 		addMove("left", true);
-		
-		/*
-		// @todo Remove after designs are done
-		game.doodles.pop();
-		*/
 	}, false);
 	
 	$id("rightBtn").addEventListener("click", function(e) {
 		e.preventDefault();
 		addMove("right", true);
 	}, false);
-	
-	/*
-	// Old version - feels too complicated
-	$id("advanceBtn").addEventListener("click", function(e) {
-		e.preventDefault();
-		addMove(parseInt($id("stepInput").value), true);
-	}, false);
-	*/
 	
 	$id("advanceBtn").addEventListener("click", function(e) {
 		e.preventDefault();
@@ -713,9 +882,9 @@ CMGame.onpageload = function() {
 	$id("deleteBtn").addEventListener("click", function(e) {
 		e.preventDefault();
 		
-		let lastMove = storedMovesSimplified.pop();
-		
+		let lastMove = movesForBlackScreen.pop();
 		let timesToPopMoves = 0;
+		
 		if(typeof lastMove === "number")
 		{
 			timesToPopMoves = 1;
@@ -756,15 +925,29 @@ CMGame.onpageload = function() {
 		
 		for(let i = 0; i < timesToPopMoves; i++)
 		{
+			// Popping undoneMove as part of lastMove
 			let undoneMove = storedMoves.pop();
-			
-			console.log("Popping " + undoneMove + " as part of " + lastMove);
+			movesForHeader.pop();
 		}
 		
 		printMovesToScreen();
+	}, false);
+	
+	$id("printToggleBtn").addEventListener("click", function(e) {
+		e.preventDefault();
 		
-		// @todo Remove after designs are done
-		// game.clearDoodles();
+		if(verticalTextMode)
+		{
+			verticalTextMode = false;
+			$id("movesDisplay").classList.remove("large");
+		}
+		else
+		{
+			verticalTextMode = true;
+			$id("movesDisplay").classList.add("large");
+		}
+		
+		printMovesToScreen();
 	}, false);
 	
 	$id("buttonX").addEventListener("click", function(e) {
@@ -777,7 +960,47 @@ CMGame.onpageload = function() {
 		$id("functionButtonHolder").style.display = "none";
 	}, false);
 	
-	for(let i = 1; i < 8; i++)
+	$id("button1fEye").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_turnAround").style.display = "block";
+	}, false);
+	
+	$id("button2fEye").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_zigzag").style.display = "block";
+	}, false);
+	
+	$id("button3fEye").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_turnCorner").style.display = "block";
+	}, false);
+	
+	$id("button4fEye").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_goAround").style.display = "block";
+	}, false);
+	
+	$id("cbuttonX_turnCorner").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_turnCorner").style.display = "none";
+	}, false);
+	
+	$id("cbuttonX_turnAround").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_turnAround").style.display = "none";
+	}, false);
+	
+	$id("cbuttonX_goAround").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_goAround").style.display = "none";
+	}, false);
+	
+	$id("cbuttonX_zigzag").addEventListener("click", function(e) {
+		e.preventDefault();
+		$id("codeViewer_zigzag").style.display = "none";
+	}, false);
+	
+	for(let i = 1; i <= 8; i++)
 	{
 		$id("button" + i).addEventListener("click", function(e) {
 			e.preventDefault();
@@ -839,16 +1062,16 @@ let options = {
 	origin: [0, 0],
 	
 	images: {
-		"tank0": "img/tank_0.png",
-		"tank1": "img/tank_1.png",
-		"tank2": "img/tank_2.png",
-		"tank3": "img/tank_3.png",
+		"tank0": "img/tank18_0.png",
+		"tank1": "img/tank18_1.png",
+		"tank2": "img/tank18_2.png",
+		"tank3": "img/tank18_3.png",
 		"explosion0": "img/explosion_0.png",
 		"explosion1": "img/explosion_1.png",
 		"goal": "img/goal_200_new.png"
 	},
 	
-	onstart: function() {
+	onstart: function() {	
 		createMaze(mazeIndex);
 	},
 	
@@ -859,16 +1082,6 @@ let options = {
 		lineWidth: 2
 	},
 	*/
-	
-	debugOptions: {
-		/*
-		gridStyle: "transparent",
-		xAxisStyle: "none",
-		yAxisStyle: "none",
-		tickStyle: "none",
-		tickLabelStyle: "transparent"
-		*/
-	}
 };
 
 let game = new CMGame(options);
@@ -894,7 +1107,17 @@ let goal = new CMSprite(game,
 	2 * kScale,
 	kScale,
 	kScale,
-	game.images["goal"]);
+	function(ctx)
+	{
+		if(!hiddenGoal)
+		{
+			ctx.drawImage(game.images["goal"],
+				this.x,
+				this.y,
+				this.width,
+				this.height);
+		}
+	});
 
 goal.layer = 10;
 
@@ -1004,7 +1227,8 @@ game.onupdate = function(frameCount) {
 						registerWait(20);
 					}
 					
-					currentAction = "Starting";
+					currentAction = "starting";
+					currentHeader = "starting";
 				}
 				else
 				if(nextMove === "left")
@@ -1050,8 +1274,8 @@ game.onupdate = function(frameCount) {
 
 game.ondraw = function(ctx) {
 	ctx.fillStyle = blueTextColor;
-
-	if(currentAction === "...")
+	
+	if(currentHeader === kDots)
 	{
 		let actionAnimation = "";
 		let refNum = game.frameCount % 60;
@@ -1080,34 +1304,12 @@ game.ondraw = function(ctx) {
 	else
 	{
 		game.drawStringsCentered("bold 22px Arial, sans-serif",
-			currentAction,
+			currentHeader,
 			game.center.x, 24);
 	}
 	
 	ctx.fillStyle = blueTextColor;
 	ctx.font = "18px Times New Roman, serif";
-	
-	let printableMoves = storedMovesSimplified.map(function(thatItem) {
-		if(typeof thatItem === "number")
-		{
-			return "wait(" + thatItem + ")";
-		}
-		else
-		if(thatItem === "start")
-		{
-			return "start(<span class='font-size: smallest;'> </span>)";
-		}
-		else
-		if(thatItem === "left")
-		{
-			return "turn_left(<span class='font-size: smallest;'> </span>)";
-		}
-		else
-		if(thatItem === "right")
-		{
-			return "turn_right(<span class='font-size: smallest;'> </span>)";
-		}
-	});
 	
 	if(missionStatus === "Failed")
 	{
@@ -1118,17 +1320,6 @@ game.ondraw = function(ctx) {
 			player.width,
 			player.height
 		);
-		
-		/*
-		game.drawRotatedImage(
-			game.images["explosion1"],
-			player.x,
-			player.y,
-			player.width,
-			player.height,
-			Math.floor(game.frameCount / 5) % 4 * (Math.PI / 2)
-		);
-		*/
 		
 		ctx.fillStyle = CMColor.RED;
 		ctx.fillRect(game.center.x - 120,
@@ -1185,6 +1376,8 @@ function checkForWin()
 function turn_right()
 {
 	currentAction = "Turning right";
+	currentHeader = movesForHeader[ moveIndex ] || kDots;
+	
 	direction++;
 	direction %= 4;
 }
@@ -1197,6 +1390,8 @@ function turn_right()
 function turn_left()
 {
 	currentAction = "Turning left";
+	currentHeader = movesForHeader[ moveIndex ] || kDots;
+	
 	direction--;
 	if(direction < 0)
 		direction += 4;
@@ -1214,11 +1409,13 @@ function turn_left()
  */
 function registerWait(numSteps, implicit)
 {
-	currentAction = "...";
+	currentAction = kDots;
 	stepsBeforeNextMove = numSteps;
 	
 	if(implicit)
-		currentAction = "...";
+		currentAction = kDots;
+	
+	currentHeader = movesForHeader[ moveIndex ] || kDots;
 }
 
 /**
@@ -1245,9 +1442,10 @@ function collidingWithBorders()
 function performWaitingMove()
 {
 	if(storedMoves.length === 1 &&
-			currentAction === "Starting")
+			currentAction === "starting")
 	{
-		currentAction = "...";
+		currentAction = kDots;
+		currentHeader = kDots;
 	}
 
 	switch(direction)
@@ -1338,6 +1536,7 @@ function resetValues()
 	successOrFailedTime = 0;
 	missionStatus = "In Progress";
 	currentAction = "";
+	currentHeader = "";
 
 	stepCounter = 0;
 	totalStepCounter = 0;
@@ -1435,7 +1634,19 @@ function addMove(move, fromBtn)
 	storedMoves.push(move);
 	
 	if(fromBtn)
-		storedMovesSimplified.push(move);
+	{
+		movesForBlackScreen.push(move);
+		
+		if(typeof move === "number")
+			movesForHeader.push(kDots);
+		else
+		{
+			if(move === "left")
+				movesForHeader.push("turning left");
+			else
+				movesForHeader.push("turning right");
+		}
+	}
 	
 	printMovesToScreen();
 }
@@ -1446,10 +1657,10 @@ function addMove(move, fromBtn)
  */
 function printMovesToScreen()
 {	
-	let printableMoves = storedMovesSimplified.map(function(thatItem) {
+	let printableMoves = movesForBlackScreen.map(function(thatItem) {
 		if(typeof thatItem === "number")
 		{
-			return "wait(" + thatItem + ")";
+			return "wait(<span class='number'>" + thatItem + "</span>)";
 		}
 		else
 		if(
@@ -1486,9 +1697,20 @@ function printMovesToScreen()
 		}
 	});
 	
-	$id("movesDisplay").innerHTML = "<span class='bracket'>[</span>" +
-		printableMoves.join("<span class='comma'>,</span> ") +
-		"<span class='bracket'>]</span>";
+	if(verticalTextMode)
+	{
+		printableMoves = printableMoves.map(moveText => "&nbsp;&nbsp;&nbsp;&nbsp;" + moveText);
+	
+		$id("movesDisplay").innerHTML = "<span class='bracket'>[</span><br>" +
+			printableMoves.join("<span class='comma'>,</span><br>") +
+			"<br><span class='bracket'>]</span>";
+	}
+	else
+	{	
+		$id("movesDisplay").innerHTML = "<span class='bracket'>[</span>" +
+			printableMoves.join("<span class='comma'>,</span> ") +
+			"<span class='bracket'>]</span>";
+	}
 	
 	if(mazeIndex < 2)
 	{
@@ -1498,23 +1720,6 @@ function printMovesToScreen()
 		<span class="bracket">[</span>start()<span class="bracket">]</span>
 		`;
 	}
-	
-	/*
-	$id("movesDisplay").value = "[" +
-		printableMoves.join(", ") +
-		"]";
-	*/
-	
-	/*
-	let str = `start(),
-	turn(<span class='str'>"left"</span>)<span class='comma'>,</span>
-	turn(<span class='str'>"right"</span>)<span class='comma'>,</span>
-	wait(<span class='num'>3</span>)`;
-	
-	$id("movesDisplay").innerHTML = "<span class='bracket'>[</span>" +
-		str +
-		"<span class='bracket'>]</span>";
-	*/
 }
 
 /**
@@ -1540,77 +1745,92 @@ function buildFunc(funcName, arg1)
 			}
 			
 			addSimplifiedMove("turn_around", 2);
+			
+			movesForHeader.push("turning around");
+			movesForHeader.push("turning around");
 			break;
 		}
 		
 		case "zigzag":
 		{
+			addMove(1);
+			
 			if(arg1 === "left")
 			{
-				addMove(1);
 				addMove("left");
 				addMove(1);
 				addMove("right");
-				addMove(1);
 			}
 			else
 			if(arg1 === "right")
 			{
-				addMove(1);
 				addMove("right");
 				addMove(1);
 				addMove("left");
-				addMove(1);
 			}
+			
+			addMove(1);
 			
 			addSimplifiedMove("zigzag", 5, arg1);
 			
+			movesForHeader.push("zigzagging");
+			movesForHeader.push("zigzagging");
+			movesForHeader.push("zigzagging");
+			movesForHeader.push("zigzagging");
+			movesForHeader.push("zigzagging");
 			break;
 		}
 		
 		case "turn_corner":
 		{
+			addMove(1);
+			
 			if(arg1 === "left")
 			{
-				addMove(1);
 				addMove("left");
-				addMove(1);
 			}
 			else
 			if(arg1 === "right")
 			{
-				addMove(1);
 				addMove("right");
-				addMove(1);
 			}
-		
+			
+			addMove(1);
+			
 			addSimplifiedMove("turn_corner", 3, arg1);
 			
+			movesForHeader.push("turning corner");
+			movesForHeader.push("turning corner");
+			movesForHeader.push("turning corner");
 			break;
 		}
 		
 		case "go_around":
 		{
+			addMove(1);
 			if(arg1 === "left")
 			{
-				addMove(1);
 				addMove("left");
 				addMove(1);
 				addMove("left");
-				addMove(1);
 			}
 			else
 			if(arg1 === "right")
 			{
-				addMove(1);
 				addMove("right");
 				addMove(1);
 				addMove("right");
-				addMove(1);
 			}
+			
+			addMove(1);
 			
 			addSimplifiedMove("go_around", 5, arg1);
 			
+			movesForHeader.push("going around");
+			movesForHeader.push("going around");
+			movesForHeader.push("going around");
+			movesForHeader.push("going around");
+			movesForHeader.push("going around");
 			break;
 		}
 	}
@@ -1625,9 +1845,9 @@ function buildFunc(funcName, arg1)
 function addSimplifiedMove(move, timesteps=1, arg="")
 {
 	if(arg === "")
-		storedMovesSimplified.push(move + '()');
+		movesForBlackScreen.push(move + '()');
 	else
-		storedMovesSimplified.push(move + '(<span class=\"cm-cs-var\">"' + arg + '"</span>)');
+		movesForBlackScreen.push(move + '(<span class=\"cm-cs-var\">"' + arg + '"</span>)');
 
 	printMovesToScreen();
 }
@@ -1636,7 +1856,8 @@ function addSimplifiedMove(move, timesteps=1, arg="")
 function clearMoves()
 {
 	storedMoves = ["start"];
-	storedMovesSimplified = ["start"];
+	movesForBlackScreen = ["start"];
+	movesForHeader = ["start"];
 	printMovesToScreen();
 }
 
@@ -1650,6 +1871,7 @@ function deleteMoves()
 	clearMoves();
 	missionStatus = "In Progress";
 	currentAction = "";
+	currentHeader = "";
 	navRunning = false;
 	
 	player.x = playerStart.x;
